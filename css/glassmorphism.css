@@ -1,0 +1,262 @@
+/* ==========================================================================
+   AAS (Autonomous AI Suite) - High-Fidelity UI & Design System
+   ========================================================================== */
+
+:root {
+  --surface: #13121b;
+  --surface-dim: #13121b;
+  --surface-bright: #393842;
+  --surface-container-lowest: #0e0d16;
+  --surface-container-low: #1b1b24;
+  --surface-container: #1f1f28;
+  --surface-container-high: #2a2933;
+  --surface-container-highest: #35343e;
+  --on-surface: #e4e1ee;
+  --on-surface-variant: #c7c4d8;
+  --inverse-surface: #e4e1ee;
+  --inverse-on-surface: #302f39;
+  --outline: #918fa1;
+  --outline-variant: #464555;
+  --surface-tint: #c4c0ff;
+  
+  --primary: #c4c0ff;
+  --on-primary: #2000a4;
+  --primary-container: #8781ff;
+  --on-primary-container: #1b0091;
+  --inverse-primary: #4f44e2;
+  
+  --secondary: #bdf4ff;
+  --on-secondary: #00363d;
+  --secondary-container: #00e3fd;
+  --on-secondary-container: #00616d;
+  
+  --tertiary: #ffb785;
+  --on-tertiary: #502500;
+  --tertiary-container: #db761f;
+  --on-tertiary-container: #461f00;
+  
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+  
+  --deep-charcoal: #0A0C14;
+  --soft-gray-blue: #F0F2F5;
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-border-subtle: rgba(255, 255, 255, 0.06);
+
+  --radius-sm: 0.25rem;
+  --radius-default: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--deep-charcoal);
+  color: var(--on-surface);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Background WebGL Shader Canvas */
+#webgl-background-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* Glassmorphism Panel & Card */
+.glass-panel {
+  background: rgba(31, 31, 40, 0.65);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+}
+
+.glass-card {
+  background: rgba(27, 27, 36, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(196, 192, 255, 0.3);
+}
+
+/* Sidebar Styles */
+.sidebar-container {
+  background: rgba(19, 18, 27, 0.85);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid var(--glass-border);
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-default);
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.sidebar-link:hover {
+  color: var(--on-surface);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-link.active {
+  color: #ffffff;
+  background: rgba(135, 129, 255, 0.15);
+  border-bottom: 2px solid var(--primary-container);
+  font-weight: 600;
+}
+
+/* Buttons */
+.btn-primary-purple {
+  background: #8781ff;
+  color: #100069;
+  font-weight: 600;
+  border-radius: var(--radius-default);
+  padding: 0.625rem 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.btn-primary-purple:hover {
+  background: #c4c0ff;
+  box-shadow: 0 0 15px rgba(135, 129, 255, 0.4);
+}
+
+.btn-glass {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border);
+  color: var(--on-surface);
+  border-radius: var(--radius-default);
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--primary);
+}
+
+/* Forms & Inputs */
+.glass-input {
+  background: rgba(14, 13, 22, 0.6);
+  border: 1px solid var(--glass-border);
+  color: var(--on-surface);
+  border-radius: var(--radius-default);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  outline: none;
+  width: 100%;
+}
+
+.glass-input:focus {
+  border-color: var(--secondary-container);
+  box-shadow: 0 0 0 2px rgba(0, 227, 253, 0.2);
+}
+
+/* Custom Toggle Switch */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #2a2933;
+  transition: .3s;
+  border-radius: 24px;
+  border: 1px solid var(--glass-border);
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 2px;
+  bottom: 2px;
+  background-color: white;
+  transition: .3s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #00e3fd;
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+  background-color: #001f24;
+}
+
+/* Glowing Radial Progress Meter */
+.radial-progress-ring {
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+.radial-progress-ring-circle {
+  stroke-dasharray: 251.2;
+  stroke-dashoffset: 60;
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}

@@ -1,0 +1,8 @@
+node_modules/
+.next/
+*.tsbuildinfo
+.env*
+user.config.json
+cookies.txt
+.tmp/
+models/

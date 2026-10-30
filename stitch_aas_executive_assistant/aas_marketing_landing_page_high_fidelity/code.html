@@ -1,0 +1,513 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AAS - Autonomous AI Suite</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#001f24",
+                    "secondary-fixed-dim": "#00daf3",
+                    "on-primary-fixed-variant": "#3622ca",
+                    "inverse-on-surface": "#302f39",
+                    "primary-fixed": "#e3dfff",
+                    "surface-variant": "#35343e",
+                    "inverse-surface": "#e4e1ee",
+                    "outline": "#918fa1",
+                    "on-tertiary-fixed": "#301400",
+                    "soft-gray-blue": "#F0F2F5",
+                    "primary": "#c4c0ff",
+                    "deep-charcoal": "#0A0C14",
+                    "background": "#13121b",
+                    "on-surface-variant": "#c7c4d8",
+                    "on-primary-fixed": "#100069",
+                    "on-secondary": "#00363d",
+                    "tertiary-fixed-dim": "#ffb785",
+                    "on-primary": "#2000a4",
+                    "surface-container-lowest": "#0e0d16",
+                    "on-primary-container": "#1b0091",
+                    "on-tertiary": "#502500",
+                    "surface": "#13121b",
+                    "surface-container-high": "#2a2933",
+                    "on-secondary-fixed-variant": "#004f58",
+                    "on-surface": "#e4e1ee",
+                    "error-container": "#93000a",
+                    "secondary-fixed": "#9cf0ff",
+                    "secondary-container": "#00e3fd",
+                    "on-tertiary-fixed-variant": "#713700",
+                    "glass-border": "rgba(255, 255, 255, 0.12)",
+                    "surface-bright": "#393842",
+                    "surface-container-highest": "#35343e",
+                    "tertiary-fixed": "#ffdcc6",
+                    "surface-dim": "#13121b",
+                    "error": "#ffb4ab",
+                    "outline-variant": "#464555",
+                    "surface-container-low": "#1b1b24",
+                    "surface-container": "#1f1f28",
+                    "inverse-primary": "#4f44e2",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-container": "#db761f",
+                    "primary-fixed-dim": "#c4c0ff",
+                    "on-error": "#690005",
+                    "tertiary": "#ffb785",
+                    "primary-container": "#8781ff",
+                    "on-tertiary-container": "#461f00",
+                    "secondary": "#bdf4ff",
+                    "on-secondary-container": "#00616d",
+                    "on-background": "#e4e1ee",
+                    "surface-tint": "#c4c0ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin-desktop": "32px",
+                    "base": "8px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "display-lg": [
+                            "Inter"
+                    ],
+                    "body-sm": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "label-caps": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "display-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "1.5",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "1.3",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "1.0",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        /* Custom Styles for Effects */
+        .glass-panel {
+            background: rgba(19, 18, 27, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--color-glass-border, rgba(255, 255, 255, 0.12));
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #e4e1ee 0%, #c4c0ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Ambient Blob Animation */
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1); }
+            33% { transform: translateY(-30px) scale(1.05); }
+            66% { transform: translateY(15px) scale(0.95); }
+            100% { transform: translateY(0px) scale(1); }
+        }
+
+        .ambient-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            z-index: 0;
+            animation: float 20s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ambient-blob { animation: none; }
+            .reveal { transition: none; opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Fractal Grain Overlay */
+        .noise-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: 10;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-lg overflow-x-hidden min-h-screen relative">
+<!-- Ambient Background Data (WebGL/Shader) -->
+<div class="fixed inset-0 z-0 pointer-events-none">
+<!-- STITCH_SHADER_START:ANIMATION_32 class="absolute inset-0 w-full h-full" -->
+<div class="absolute inset-0 w-full h-full" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_32" style="display:block;width:100%;height:100%" width="1280" height="1836"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_32');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+
+// Simplex 2D noise
+vec3 permute(vec3 x) { return mod(((x*34.0)+1.0)*x, 289.0); }
+float snoise(vec2 v){
+  const vec4 C = vec4(0.211324865405187, 0.366025403784439,
+           -0.577350269189626, 0.024390243902439);
+  vec2 i  = floor(v + dot(v, C.yy) );
+  vec2 x0 = v -   i + dot(i, C.xx);
+  vec2 i1;
+  i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+  vec4 x12 = x0.xyxy + C.xxzz;
+  x12.xy -= i1;
+  i = mod(i, 289.0);
+  vec3 p = permute( permute( i.y + vec3(0.0, i1.y, 1.0 ))
+  + i.x + vec3(0.0, i1.x, 1.0 ));
+  vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy),
+    dot(x12.zw,x12.zw)), 0.0);
+  m = m*m ;
+  m = m*m ;
+  vec3 x = 2.0 * fract(p * C.www) - 1.0;
+  vec3 h = abs(x) - 0.5;
+  vec3 a0 = x - floor(x + 0.5);
+  float m0 = m.x*( a0.x*x0.x + h.x*x0.y );
+  vec2 a12 = a0.yz * x12.xz + h.yz * x12.yw;
+  float m12 = dot(m.yz, a12);
+  return 130.0 * (m0 + m12);
+}
+
+void main() {
+    vec2 uv = v_texCoord;
+    vec2 p = uv * 2.0 - 1.0;
+    p.x *= u_resolution.x / u_resolution.y;
+
+    // Movement speeds
+    float t = u_time * 0.15;
+    
+    // Create multiple layers of noise for a "flowing" effect
+    float n = snoise(uv * 1.5 + t);
+    n += 0.5 * snoise(uv * 3.0 - t * 1.2);
+    n += 0.25 * snoise(uv * 6.0 + t * 1.8);
+    
+    // Normalized noise value
+    float noiseVal = n * 0.5 + 0.5;
+    
+    // AAS Colors: Deep Background (#0A0C14), Violet (#6C63FF), Cyan (#00E5FF)
+    vec3 baseBg = vec3(0.039, 0.047, 0.078); 
+    vec3 violet = vec3(0.424, 0.388, 1.0);
+    vec3 cyan = vec3(0.0, 0.898, 1.0);
+    
+    // Create a color mix based on noise and position
+    vec3 color = mix(baseBg, violet, noiseVal * 0.25);
+    color = mix(color, cyan, pow(noiseVal, 3.0) * 0.12);
+    
+    // Add a soft glow tracking the mouse
+    vec2 m = u_mouse / u_resolution;
+    float dist = length(uv - m);
+    float mouseGlow = 0.06 / (dist + 0.35);
+    color += mouseGlow * violet * 0.4;
+    
+    // Subtle vignette
+    float vignette = smoothstep(1.6, 0.4, length(p));
+    color *= vignette;
+    
+    gl_FragColor = vec4(color, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_32 -->
+</div>
+<!-- Fallback Ambient Blobs (in case shader is subtle) -->
+<div class="ambient-blob bg-primary w-[500px] h-[500px] top-[-10%] left-[-10%] delay-100"></div>
+<div class="ambient-blob bg-secondary w-[400px] h-[400px] bottom-[-10%] right-[-10%] delay-300"></div>
+<div class="noise-overlay"></div>
+<!-- Main Layout Content (Z-20 keeps it above background) -->
+<div class="relative z-20 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<nav class="bg-surface/60 backdrop-blur-xl fixed top-0 w-full z-50 border-b border-glass-border shadow-sm">
+<div class="flex justify-between items-center px-margin-desktop py-4 max-w-7xl mx-auto">
+<!-- Brand -->
+<div class="font-display-lg text-display-lg tracking-tighter text-on-surface font-bold">
+                    AAS
+                </div>
+<!-- Navigation Links (Desktop) -->
+<div class="hidden md:flex gap-gutter items-center">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-lg text-body-lg hover:bg-white/5 transition-all duration-300 px-3 py-2 rounded-lg active:scale-95 transition-transform" href="#">Capabilities</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-lg text-body-lg hover:bg-white/5 transition-all duration-300 px-3 py-2 rounded-lg active:scale-95 transition-transform" href="#">Intelligence</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-lg text-body-lg hover:bg-white/5 transition-all duration-300 px-3 py-2 rounded-lg active:scale-95 transition-transform" href="#">Ecosystem</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-lg text-body-lg hover:bg-white/5 transition-all duration-300 px-3 py-2 rounded-lg active:scale-95 transition-transform" href="#">Enterprise</a>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-base">
+<button class="hidden md:block font-body-lg text-body-lg text-on-surface-variant hover:text-on-surface transition-colors px-4 py-2 rounded-lg active:scale-95">Sign In</button>
+<button class="bg-primary text-on-primary-container font-body-lg text-body-lg px-6 py-2 rounded-full font-semibold hover:bg-primary-container transition-colors shadow-[0_0_15px_rgba(196,192,255,0.3)] active:scale-95 transition-transform">
+                        Get Started
+                    </button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<main class="flex-grow flex flex-col justify-center items-center px-margin-mobile md:px-margin-desktop pt-32 pb-20 relative">
+<div class="max-w-4xl mx-auto text-center z-10 reveal active">
+<h1 class="font-display-lg text-[48px] md:text-[72px] leading-tight tracking-tighter font-extrabold mb-6 text-gradient drop-shadow-lg">
+                    Your Executive Assistant,<br>Autonomous.
+                </h1>
+<p class="font-body-lg text-[20px] text-on-surface-variant max-w-2xl mx-auto mb-10 leading-relaxed">
+                    AAS seamlessly integrates into your workflow, anticipating needs and executing complex tasks with zero friction. Experience the future of professional autonomy.
+                </p>
+<div class="flex flex-col sm:flex-row justify-center gap-4 reveal delay-100 active">
+<button class="bg-primary text-on-primary-fixed font-body-lg text-body-lg px-8 py-4 rounded-full font-semibold hover:bg-primary-container transition-colors flex items-center justify-center gap-2 active:scale-95">
+<span class="material-symbols-outlined">rocket_launch</span>
+                        Deploy Assistant
+                    </button>
+<button class="glass-panel text-on-surface font-body-lg text-body-lg px-8 py-4 rounded-full font-semibold hover:bg-surface-bright transition-colors flex items-center justify-center gap-2 active:scale-95">
+<span class="material-symbols-outlined">play_circle</span>
+                        View Demo
+                    </button>
+</div>
+</div>
+<!-- Dashboard Preview / Mockup -->
+<div class="mt-20 w-full max-w-5xl reveal delay-200 active">
+<div class="glass-panel rounded-xl overflow-hidden shadow-2xl relative h-[400px] md:h-[500px]"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA--jD4PohsAIy1s_KoDGvaaryC5TarCQZ08OC-jdkIg_0wIH93CH23iUTXL5qXBGsB1Et7Lc1M1Lw69dEic2MrHtsMCkNUSkdXociOeHvvA1zILPSEJPYXqi3CIItc5yDQGWGrNmUUcxTAH_8Fpz-8ergrajtZK3xiheQPp3Doq0Mwf8Qt7BL9qT7g2Vkl2WNHFAt0AXKTsTrLNq36ovSTj5mr9rl_OmHHBFEWuEDEekxL6MOdH9oQKw" alt="A hyper-realistic, cinematic close-up of a sleek, futuristic robotic hand reaching out" class="w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-80"></div></div>
+</div>
+</main>
+<!-- Core Capabilities Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-dim/30 backdrop-blur-sm relative z-10">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16 reveal active">
+<h2 class="font-headline-md text-headline-md font-bold mb-4">Core Capabilities</h2>
+<p class="font-body-lg text-on-surface-variant">Modular intelligence designed for executive workflow.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Card 1 -->
+<div class="glass-panel p-8 rounded-[24px] hover:shadow-[0_0_30px_rgba(196,192,255,0.15)] transition-all duration-500 reveal group active">
+<div class="w-12 h-12 rounded-full bg-surface-bright/50 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<h3 class="font-headline-md text-[20px] font-semibold mb-3">AI Assistant</h3>
+<p class="font-body-sm text-on-surface-variant leading-relaxed">Context-aware conversational intelligence that drafts documents and resolves queries instantly.</p>
+</div>
+<!-- Card 2 -->
+<div class="glass-panel p-8 rounded-[24px] hover:shadow-[0_0_30px_rgba(196,192,255,0.15)] transition-all duration-500 reveal delay-100 group active">
+<div class="w-12 h-12 rounded-full bg-surface-bright/50 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+<h3 class="font-headline-md text-[20px] font-semibold mb-3">Social Intelligence</h3>
+<p class="font-body-sm text-on-surface-variant leading-relaxed">Automated relationship mapping and sentiment analysis across your entire professional network.</p>
+</div>
+<!-- Card 3 -->
+<div class="glass-panel p-8 rounded-[24px] hover:shadow-[0_0_30px_rgba(196,192,255,0.15)] transition-all duration-500 reveal delay-200 group active">
+<div class="w-12 h-12 rounded-full bg-surface-bright/50 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">inbox_customize</span>
+</div>
+<h3 class="font-headline-md text-[20px] font-semibold mb-3">Inbox Triage</h3>
+<p class="font-body-sm text-on-surface-variant leading-relaxed">Intelligent prioritization and automated drafting for high-volume communication channels.</p>
+</div>
+<!-- Card 4 -->
+<div class="glass-panel p-8 rounded-[24px] hover:shadow-[0_0_30px_rgba(196,192,255,0.15)] transition-all duration-500 reveal delay-300 group active">
+<div class="w-12 h-12 rounded-full bg-surface-bright/50 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-primary-fixed" style="font-variation-settings: 'FILL' 1;">event_note</span>
+</div>
+<h3 class="font-headline-md text-[20px] font-semibold mb-3">Meeting Prep</h3>
+<p class="font-body-sm text-on-surface-variant leading-relaxed">Autonomous generation of executive summaries and background briefs before every engagement.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-background w-full py-12 border-t border-glass-border relative z-10">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop max-w-7xl mx-auto gap-base">
+<div class="font-display-lg text-display-lg text-on-surface font-bold opacity-80 hover:opacity-100 transition-opacity">
+                    AAS
+                </div>
+<div class="flex gap-gutter font-body-sm text-body-sm text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Security</a>
+<a class="hover:text-primary transition-colors" href="#">Status</a>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+                    © 2024 Autonomous AI Suite. All rights reserved.
+                </div>
+</div>
+</footer>
+</div>
+<script>
+        // Intersection Observer for Reveal Animations
+        document.addEventListener("DOMContentLoaded", () => {
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            
+            if (!prefersReducedMotion) {
+                const observerOptions = {
+                    root: null,
+                    rootMargin: '0px',
+                    threshold: 0.1
+                };
+
+                const observer = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, observerOptions);
+
+                document.querySelectorAll('.reveal').forEach((element) => {
+                    observer.observe(element);
+                });
+            } else {
+                // If reduced motion is preferred, immediately show all elements
+                document.querySelectorAll('.reveal').forEach((element) => {
+                    element.classList.add('active');
+                });
+            }
+        });
+    </script>
+
+
+</body></html>

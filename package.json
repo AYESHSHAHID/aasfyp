@@ -1,0 +1,40 @@
+{
+  "name": "aas-autonomous-ai-suite",
+  "version": "3.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "prebuild": "node scripts/validate-startup.mjs",
+    "build": "next build",
+    "prestart": "node scripts/validate-startup.mjs",
+    "start": "next start",
+    "lint": "next lint",
+    "db:migrate": "node scripts/migrate.mjs",
+    "worker:outbox": "node --experimental-strip-types scripts/outbox-worker.ts",
+    "test:auth": "node scripts/test-auth.mjs",
+    "test:memory": "node --experimental-strip-types scripts/test-memory-parser.mjs",
+    "test:organization-config": "node scripts/test-organization-config.mjs"
+  },
+  "dependencies": {
+    "@types/adm-zip": "^0.5.8",
+    "adm-zip": "^0.6.1",
+    "chart.js": "^4.4.3",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.424.0",
+    "next": "14.2.5",
+    "pg": "^8.23.0",
+    "react": "^18.3.1",
+    "react-chartjs-2": "^5.2.0",
+    "react-dom": "^18.3.1",
+    "tailwind-merge": "^2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "postcss": "^8.4.40",
+    "tailwindcss": "^3.4.7",
+    "typescript": "^5.5.4"
+  }
+}
