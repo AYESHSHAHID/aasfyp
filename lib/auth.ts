@@ -80,7 +80,8 @@ async function contextForToken(token: string | undefined): Promise<AuthContext |
 }
 
 export async function getAuth(request?: NextRequest) {
-  return contextForToken(request?.cookies.get(SESSION_COOKIE)?.value ?? cookies().get(SESSION_COOKIE)?.value);
+  const cookieStore = await cookies();
+  return contextForToken(request?.cookies.get(SESSION_COOKIE)?.value ?? cookieStore.get(SESSION_COOKIE)?.value);
 }
 
 export async function requireAuth(request?: NextRequest) {

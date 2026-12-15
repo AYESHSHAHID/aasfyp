@@ -100,52 +100,69 @@ export default function CalendarView() {
   const selectedLabel = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric" }).format(new Date(`${selectedDate}T12:00:00`));
 
   return (
-    <div className="space-y-6 pb-12">
-      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="flex items-center gap-3 text-3xl font-extrabold tracking-tight text-white">
-            <span className="material-symbols-outlined text-[32px] text-[#00e3fd]">calendar_today</span>
+    <div className="space-y-7 pb-16">
+      {/* Header Banner */}
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 p-8 rounded-3xl bg-[#22173e] text-white border border-white/10 shadow-lg relative overflow-hidden">
+        <div className="architecture-glow absolute inset-0 pointer-events-none" />
+        <div className="relative z-10">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="eyebrow text-[#c8baf7]">Executive Scheduling</span>
+            <span className="text-xs text-white/50 font-medium">• Postgres Verified</span>
+          </div>
+          <h1 className="font-display text-3xl md:text-4xl font-normal text-white tracking-tight">
             Calendar &amp; Executive Meetings
           </h1>
-          <p className="text-xs text-[#c7c4d8]">Organization calendar events stored in PostgreSQL. External calendar sync is not connected.</p>
+          <p className="text-sm text-white/70 mt-1 max-w-xl font-normal">
+            Autonomous multi-agent meeting scheduler and calendar management.
+          </p>
         </div>
-        <button onClick={() => setIsCreating((open) => !open)} className="flex items-center gap-2 rounded-xl bg-[#8781ff] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#100069] hover:bg-[#c4c0ff]">
+
+        <button
+          onClick={() => setIsCreating((open) => !open)}
+          className="relative z-10 flex items-center gap-2 rounded-full bg-[#5b43ae] hover:bg-[#4d379a] px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-purple-950/40 transition-all cursor-pointer"
+        >
           <span className="material-symbols-outlined text-[18px]">add</span>
           Schedule Meeting
         </button>
       </div>
 
-      {message && <div role="alert" className="glass-panel p-4 text-sm text-[#ffb4ab]">{message}<button onClick={() => void loadEvents()} className="ml-3 underline">Retry</button></div>}
+      {message && (
+        <div role="alert" className="p-4 rounded-2xl bg-purple-50 border border-purple-200 text-xs font-semibold text-[#5b43ae] flex items-center justify-between">
+          <span>{message}</span>
+          <button onClick={() => void loadEvents()} className="underline font-bold">Retry</button>
+        </div>
+      )}
 
       {isCreating && (
-        <form onSubmit={createEvent} className="glass-panel grid gap-3 p-5 md:grid-cols-2">
-          <label className="space-y-1 text-xs text-[#c7c4d8] md:col-span-2">Title
-            <input required value={title} onChange={(event) => setTitle(event.target.value)} className="w-full rounded-lg border border-white/10 bg-[#1b1b24] px-3 py-2 text-white" />
+        <form onSubmit={createEvent} className="soft-card bg-white border border-purple-100 p-6 rounded-3xl shadow-sm grid gap-4 md:grid-cols-2">
+          <label className="space-y-1.5 text-xs font-semibold text-[#5f5871] md:col-span-2">Title
+            <input required value={title} onChange={(event) => setTitle(event.target.value)} placeholder="e.g. Executive Board Review" className="w-full rounded-xl border border-purple-100 bg-[#faf9fc] px-4 py-2.5 text-xs text-[#21173d] outline-none focus:border-[#5b43ae]" />
           </label>
-          <label className="space-y-1 text-xs text-[#c7c4d8]">Starts
-            <input type="datetime-local" required value={startsAt} onChange={(event) => setStartsAt(event.target.value)} className="w-full rounded-lg border border-white/10 bg-[#1b1b24] px-3 py-2 text-white" />
+          <label className="space-y-1.5 text-xs font-semibold text-[#5f5871]">Starts
+            <input type="datetime-local" required value={startsAt} onChange={(event) => setStartsAt(event.target.value)} className="w-full rounded-xl border border-purple-100 bg-[#faf9fc] px-4 py-2.5 text-xs text-[#21173d] outline-none focus:border-[#5b43ae]" />
           </label>
-          <label className="space-y-1 text-xs text-[#c7c4d8]">Ends
-            <input type="datetime-local" required value={endsAt} onChange={(event) => setEndsAt(event.target.value)} className="w-full rounded-lg border border-white/10 bg-[#1b1b24] px-3 py-2 text-white" />
+          <label className="space-y-1.5 text-xs font-semibold text-[#5f5871]">Ends
+            <input type="datetime-local" required value={endsAt} onChange={(event) => setEndsAt(event.target.value)} className="w-full rounded-xl border border-purple-100 bg-[#faf9fc] px-4 py-2.5 text-xs text-[#21173d] outline-none focus:border-[#5b43ae]" />
           </label>
-          <label className="space-y-1 text-xs text-[#c7c4d8] md:col-span-2">Location (optional)
-            <input value={location} onChange={(event) => setLocation(event.target.value)} className="w-full rounded-lg border border-white/10 bg-[#1b1b24] px-3 py-2 text-white" />
+          <label className="space-y-1.5 text-xs font-semibold text-[#5f5871] md:col-span-2">Location (optional)
+            <input value={location} onChange={(event) => setLocation(event.target.value)} placeholder="e.g. Conference Room A or Google Meet" className="w-full rounded-xl border border-purple-100 bg-[#faf9fc] px-4 py-2.5 text-xs text-[#21173d] outline-none focus:border-[#5b43ae]" />
           </label>
-          <div className="flex justify-end gap-2 md:col-span-2">
-            <button type="button" onClick={() => setIsCreating(false)} className="rounded-lg bg-white/5 px-4 py-2 text-xs text-white">Cancel</button>
-            <button disabled={saving} className="rounded-lg bg-[#8781ff] px-4 py-2 text-xs font-bold text-[#100069] disabled:opacity-50">{saving ? "Saving..." : "Save Event"}</button>
+          <div className="flex justify-end gap-2 md:col-span-2 pt-2">
+            <button type="button" onClick={() => setIsCreating(false)} className="rounded-full border border-purple-200 px-5 py-2 text-xs font-semibold text-[#5f5871] hover:bg-purple-50">Cancel</button>
+            <button disabled={saving} className="rounded-full bg-[#5b43ae] hover:bg-[#4d379a] px-6 py-2 text-xs font-bold text-white shadow-md shadow-purple-950/20 disabled:opacity-50">{saving ? "Saving..." : "Save Event"}</button>
           </div>
         </form>
       )}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="glass-panel space-y-4 p-6">
-          <div className="flex items-center justify-between">
-            <button aria-label="Previous month" onClick={() => changeMonth(-1)} className="rounded-lg p-1 text-[#c7c4d8] hover:text-white"><span className="material-symbols-outlined">chevron_left</span></button>
-            <h2 className="font-bold text-white">{monthLabel}</h2>
-            <button aria-label="Next month" onClick={() => changeMonth(1)} className="rounded-lg p-1 text-[#c7c4d8] hover:text-white"><span className="material-symbols-outlined">chevron_right</span></button>
+        {/* Calendar Picker */}
+        <div className="soft-card bg-white border border-purple-100 space-y-4 p-6 rounded-3xl shadow-sm">
+          <div className="flex items-center justify-between pb-2">
+            <button aria-label="Previous month" onClick={() => changeMonth(-1)} className="rounded-full p-1.5 text-[#5f5871] hover:bg-purple-50 hover:text-[#21173d] transition-colors"><span className="material-symbols-outlined">chevron_left</span></button>
+            <h2 className="font-display text-lg font-medium text-[#21173d]">{monthLabel}</h2>
+            <button aria-label="Next month" onClick={() => changeMonth(1)} className="rounded-full p-1.5 text-[#5f5871] hover:bg-purple-50 hover:text-[#21173d] transition-colors"><span className="material-symbols-outlined">chevron_right</span></button>
           </div>
-          <div className="grid grid-cols-7 gap-1 border-b border-white/10 py-2 text-center text-xs font-semibold text-[#c7c4d8]">
+          <div className="grid grid-cols-7 gap-1 border-b border-purple-50 py-2 text-center text-xs font-bold text-[#765fbd]">
             {["SU", "MO", "TU", "WE", "TH", "FR", "SA"].map((day) => <span key={day}>{day}</span>)}
           </div>
           <div className="grid grid-cols-7 gap-1 text-center text-xs">
@@ -153,28 +170,49 @@ export default function CalendarView() {
               if (!day) return <span key={`blank-${index}`} />;
               const dateKey = localDate(new Date(month.getFullYear(), month.getMonth(), day));
               const hasEvent = events.some((item) => localDate(new Date(item.startsAt)) === dateKey);
-              return <button key={dateKey} onClick={() => setSelectedDate(dateKey)} className={`relative flex h-9 items-center justify-center rounded-xl font-medium ${selectedDate === dateKey ? "bg-[#8781ff] font-bold text-[#100069]" : "text-white hover:bg-white/10"}`}>
-                {day}{hasEvent && <span className={`absolute bottom-1 h-1 w-1 rounded-full ${selectedDate === dateKey ? "bg-[#100069]" : "bg-[#00e3fd]"}`} />}
-              </button>;
+              const isSelected = selectedDate === dateKey;
+              return (
+                <button
+                  key={dateKey}
+                  onClick={() => setSelectedDate(dateKey)}
+                  className={`relative flex h-9 items-center justify-center rounded-xl font-medium transition-all ${
+                    isSelected
+                      ? "bg-[#5b43ae] font-bold text-white shadow-md shadow-purple-950/20"
+                      : "text-[#21173d] hover:bg-purple-50"
+                  }`}
+                >
+                  {day}
+                  {hasEvent && (
+                    <span className={`absolute bottom-1 h-1 w-1 rounded-full ${isSelected ? "bg-white" : "bg-[#5b43ae]"}`} />
+                  )}
+                </button>
+              );
             })}
           </div>
         </div>
 
-        <div className="glass-panel space-y-4 p-6 lg:col-span-2">
-          <div className="flex items-center justify-between border-b border-white/10 pb-3">
-            <h2 className="font-bold text-white">Agenda for {selectedLabel}</h2>
-            <span className="text-xs font-semibold uppercase text-[#00e3fd]">{selectedEvents.length} Events</span>
+        {/* Agenda Events */}
+        <div className="soft-card bg-white border border-purple-100 space-y-4 p-6 rounded-3xl shadow-sm lg:col-span-2">
+          <div className="flex items-center justify-between border-b border-purple-50 pb-3">
+            <h2 className="font-display text-lg font-medium text-[#21173d]">Agenda for {selectedLabel}</h2>
+            <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#f1ecff] text-[#5b43ae]">{selectedEvents.length} Events</span>
           </div>
-          {loading ? <p className="py-8 text-center text-sm text-[#c7c4d8]">Loading events...</p>
-            : selectedEvents.length === 0 ? <p className="py-8 text-center text-sm text-[#c7c4d8]">No events scheduled for this day.</p>
-              : selectedEvents.map((item) => (
-                <article key={item.id} className="rounded-xl border border-white/10 border-l-4 border-l-[#8781ff] bg-[#1b1b24]/50 p-4">
-                  <p className="font-mono text-xs font-bold text-[#c4c0ff]">{new Date(item.startsAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} – {new Date(item.endsAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</p>
-                  <h3 className="mt-2 text-sm font-bold text-white">{item.title}</h3>
-                  {item.description && <p className="mt-1 text-xs text-[#c7c4d8]">{item.description}</p>}
-                  {item.location && <p className="mt-2 text-xs text-[#c7c4d8]">{item.location}</p>}
-                </article>
-              ))}
+          {loading ? (
+            <p className="py-8 text-center text-sm text-[#777083]">Loading events...</p>
+          ) : selectedEvents.length === 0 ? (
+            <p className="py-8 text-center text-sm text-[#777083]">No events scheduled for this day.</p>
+          ) : (
+            selectedEvents.map((item) => (
+              <article key={item.id} className="rounded-2xl border border-purple-100 border-l-4 border-l-[#5b43ae] bg-[#fbfaff] p-5">
+                <p className="font-mono text-xs font-bold text-[#5b43ae]">
+                  {new Date(item.startsAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} – {new Date(item.endsAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                </p>
+                <h3 className="mt-1.5 font-display text-base font-medium text-[#21173d]">{item.title}</h3>
+                {item.description && <p className="mt-1 text-xs text-[#5f5871]">{item.description}</p>}
+                {item.location && <p className="mt-2 text-xs text-[#777083] flex items-center gap-1 font-medium"><span className="material-symbols-outlined text-[14px] text-[#5b43ae]">pin_drop</span>{item.location}</p>}
+              </article>
+            ))
+          )}
         </div>
       </div>
     </div>

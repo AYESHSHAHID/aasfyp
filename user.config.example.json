@@ -1,0 +1,69 @@
+{
+  "_comment": "Copy this file to user.config.json (gitignored). Fill in your personal machine settings.",
+
+  "ai": {
+    "_comment": "Top-level provider selector. Use 'gemini' or 'ollama'.",
+    "provider": "gemini",
+    "apiKey": "",
+    "baseUrl": "",
+    "model": ""
+  },
+
+  "gemini": {
+    "_comment": "Google Gemini cloud API. Get a key at https://aistudio.google.com/app/apikey",
+    "apiKey": "",
+    "model": "gemini-2.0-flash"
+  },
+
+  "veo": {
+    "_comment": "Google Veo 2 video generation. Requires Vertex AI — enable the API at https://console.cloud.google.com/apis/library/aiplatform.googleapis.com and set GCP_PROJECT + GCP_LOCATION in .env.local. The same GEMINI_API_KEY is used for auth if you have Veo 2 access via AI Studio, otherwise leave apiKey blank and rely on Application Default Credentials.",
+    "apiKey": "",
+    "gcpProject": "",
+    "gcpLocation": "us-central1",
+    "model": "veo-2.0-generate-001",
+    "defaultDurationSeconds": 8,
+    "defaultAspectRatio": "16:9"
+  },
+
+  "ollama": {
+    "_comment": "Local Ollama instance. Run 'ollama serve' first. See https://ollama.com",
+    "baseUrl": "http://localhost:11434",
+    "model": "llama3.2:3b",
+    "apiKey": ""
+  },
+
+  "mcp": {
+    "_comment": "Model Context Protocol server. Leave empty if not using MCP.",
+    "serverUrl": "",
+    "apiKey": ""
+  },
+
+  "database": {
+    "_comment": "Optional override for DATABASE_URL set in .env.local.",
+    "url": ""
+  },
+
+  "calendar": {
+    "googleClientId": "",
+    "googleClientSecret": "",
+    "microsoftClientId": "",
+    "microsoftClientSecret": ""
+  },
+
+  "social": {
+    "metaAppId": "",
+    "metaAppSecret": "",
+    "whatsappAccessToken": "",
+    "instagramAccessToken": "",
+    "instagramAccountId": ""
+  },
+
+  "voice": {
+    "_comment": "Local Piper TTS. Download from https://github.com/rhasspy/piper/releases",
+    "piperBin": "piper",
+    "piperModel": "./models/en_US-lessac-medium.onnx",
+    "piperOutputDir": "./.tmp/tts",
+    "whisperBin": "",
+    "whisperModel": ""
+  }
+}

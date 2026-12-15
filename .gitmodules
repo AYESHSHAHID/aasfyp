@@ -1,0 +1,3 @@
+[submodule "tools/opensource-clipping"]
+	path = tools/opensource-clipping
+	url = https://github.com/NaufalRizqullah/opensource-clipping.git

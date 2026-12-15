@@ -16,8 +16,11 @@ import OperationsView from "@/components/OperationsView";
 import TasksView from "@/components/TasksView";
 import MailView from "@/components/MailView";
 import MeetingsView from "@/components/MeetingsView";
+import WebsiteShowcase from "@/components/WebsiteShowcase";
+import JarvisPanel from "@/components/JarvisPanel";
 
 export default function Home() {
+  const [viewMode, setViewMode] = useState<"website" | "workspace">("website");
   const [currentTab, setCurrentTab] = useState("dashboard");
   const [authState, setAuthState] = useState<"loading" | "error" | "anonymous" | "authenticated">("loading");
   const [authError, setAuthError] = useState("");
@@ -45,6 +48,12 @@ export default function Home() {
 
   useEffect(() => {
     void loadSession();
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("view") === "workspace") {
+        setViewMode("workspace");
+      }
+    }
   }, [loadSession]);
 
   const signOut = async () => {
@@ -57,32 +66,87 @@ export default function Home() {
       }
       setUser(null);
       setAuthState("anonymous");
+      setViewMode("website");
     } catch {
       setAuthError("Could not sign out. Check your connection and try again.");
     }
   };
 
-  if (authState === "loading") {
-    return <main className="relative z-10 flex min-h-screen items-center justify-center text-sm text-[#c7c4d8]">Checking your session...</main>;
-  }
-  if (authState === "error") {
+  // If in website showcase mode, show the full Figma Website Showcase
+  if (viewMode === "website") {
     return (
-      <main className="relative z-10 flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center">
-        <p role="alert" className="text-sm text-[#ffb4ab]">{authError}</p>
-        <button onClick={() => void loadSession()} className="rounded-xl bg-[#8781ff] px-5 py-2 text-xs font-bold text-[#100069]">Retry</button>
+      <>
+        <WebsiteShowcase
+          isAuthenticated={authState === "authenticated"}
+          onEnterDashboard={() => setViewMode("workspace")}
+        />
+        <JarvisPanel />
+      </>
+    );
+  }
+
+  // If workspace mode is chosen but user is anonymous, show AuthScreen with back link
+  if (authState === "anonymous") {
+    return (
+      <AuthScreen
+        onAuthenticated={() => {
+          void loadSession();
+          setViewMode("workspace");
+        }}
+        onBackToWebsite={() => setViewMode("website")}
+      />
+    );
+  }
+
+  if (authState === "loading") {
+    return (
+      <main className="relative z-10 flex min-h-screen items-center justify-center text-xs font-semibold text-purple-900 gap-3 bg-[#faf9fc]">
+        <span className="w-5 h-5 border-2 border-[#482896] border-t-transparent rounded-full animate-spin" />
+        <span>Authenticating session...</span>
       </main>
     );
   }
-  if (authState === "anonymous") return <AuthScreen onAuthenticated={() => void loadSession()} />;
+
+  if (authState === "error") {
+    return (
+      <main className="relative z-10 flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center bg-[#faf9fc]">
+        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 max-w-md">
+          <p role="alert" className="text-xs font-medium text-rose-700">{authError}</p>
+        </div>
+        <div className="flex gap-3">
+          <button
+            onClick={() => void loadSession()}
+            className="rounded-full bg-[#482896] hover:bg-[#3d1f82] px-6 py-2.5 text-xs font-bold text-white shadow-sm transition-all"
+          >
+            Retry Connection
+          </button>
+          <button
+            onClick={() => setViewMode("website")}
+            className="rounded-full border border-purple-200 px-6 py-2.5 text-xs font-semibold text-[#482896] hover:bg-purple-50 transition-all"
+          >
+            Back to Website
+          </button>
+        </div>
+      </main>
+    );
+  }
 
   return (
-    <div className="relative z-10 flex min-h-screen bg-[#0A0C14]">
+    <div className="relative z-10 flex min-h-screen bg-[#faf9fc] text-[#13092e]">
       {/* Sidebar Navigation */}
-      <Sidebar currentTab={currentTab} onTabChange={setCurrentTab} />
+      <Sidebar
+        currentTab={currentTab}
+        onTabChange={setCurrentTab}
+        onViewWebsite={() => setViewMode("website")}
+      />
 
       {/* Main Content Area */}
       <main className="flex-1 md:ml-64 p-4 md:p-8 min-h-screen">
-        <TopHeader user={user} onSignOut={() => void signOut()} />
+        <TopHeader
+          user={user}
+          onSignOut={() => void signOut()}
+          onViewWebsite={() => setViewMode("website")}
+        />
 
         {currentTab === "dashboard" && <DashboardOverview />}
         {currentTab === "intelligence" && <VoiceStudio />}

@@ -17,8 +17,8 @@ export async function POST(request: NextRequest) {
     const body = await readJson(request);
     const email = body && requireText(body, "email")?.toLowerCase();
     const password = body && requireText(body, "password");
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !password || password.length < 12 || password.length > 1024) {
-      return jsonError("A valid email and a password between 12 and 1024 characters are required.");
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !password || password.length < 8 || password.length > 1024) {
+      return jsonError("A valid email and a password between 8 and 1024 characters are required.");
     }
     const mode = body && requireText(body, "mode");
     if (mode === "register") {
@@ -78,8 +78,8 @@ export async function DELETE(request: NextRequest) {
     await destroySession(token);
     if (auth) await recordAudit(auth.organizationId, auth.userId, "auth.logout", "session", auth.sessionId);
     const response = NextResponse.json({ data: { authenticated: false } });
-  response.cookies.delete("aas_session");
-  return response;
+    response.cookies.delete("aas_session");
+    return response;
   } catch (error) {
     return authErrorResponse(error);
   }

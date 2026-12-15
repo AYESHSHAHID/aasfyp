@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { authErrorResponse, recordAudit, requireOrganization, type AuthContext } from "@/lib/auth";
 import { jsonError, readJson, requireText } from "@/lib/api-utils";
+import { readUserConfig } from "@/lib/user-config";
 
 export async function POST(request: NextRequest) {
   let auth: AuthContext;
@@ -15,10 +16,26 @@ export async function POST(request: NextRequest) {
   if (!prompt) return jsonError("A prompt is required.");
   if (prompt.length > 8000) return jsonError("Prompt must be 8000 characters or fewer.");
 
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return jsonError("AI generation is not configured. Set GEMINI_API_KEY.", 503);
+  // Resolution order: user.config.json → process.env → hard default
+  const userCfg = await readUserConfig();
+  const apiKey =
+    userCfg.gemini?.apiKey ||
+    userCfg.ai?.apiKey ||
+    process.env.GEMINI_API_KEY;
 
-  const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
+  if (!apiKey) {
+    return jsonError(
+      "Gemini API key is not configured. Add it to user.config.json under \"gemini.apiKey\" or set GEMINI_API_KEY in .env.local.",
+      503,
+    );
+  }
+
+  const model =
+    userCfg.gemini?.model ||
+    userCfg.ai?.model ||
+    process.env.GEMINI_MODEL ||
+    "gemini-2.0-flash";
+
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 30_000);
   let text: string;
@@ -54,8 +71,8 @@ export async function POST(request: NextRequest) {
   }
   try {
     await recordAudit(auth.organizationId, auth.userId, "ai.generated", "ai_completion", null, { model });
-  } catch {
-    return jsonError("AI response was generated but could not be audit-logged.", 503);
+  } catch (auditErr) {
+    console.warn("[ai/generate] audit log failed (non-fatal):", auditErr);
   }
   return NextResponse.json({ data: { text, model } });
 }

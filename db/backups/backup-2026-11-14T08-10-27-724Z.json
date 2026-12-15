@@ -1,0 +1,442 @@
+{
+  "timestamp": "2026-11-14T08:10:29.792Z",
+  "database": "postgres",
+  "tables": {
+    "analytics_events": [],
+    "analytics_snapshots": [],
+    "audit_events": [
+      {
+        "id": "73cc66a9-8908-476d-bbae-8b931bbd1741",
+        "organization_id": "ed72dc0f-30ab-4d52-ae9a-70a76fed7707",
+        "actor_id": "38610bf7-bac8-4418-ad29-0666e7bdc92e",
+        "action": "auth.register",
+        "resource_type": "user",
+        "resource_id": "38610bf7-bac8-4418-ad29-0666e7bdc92e",
+        "metadata": {},
+        "idempotency_key": null,
+        "created_at": "2026-11-06T19:09:05.655Z"
+      },
+      {
+        "id": "c3bed3e7-cba0-4f83-ba74-392c2724e8c1",
+        "organization_id": "bbf1d74e-6292-4f86-92a7-92be31d0cee2",
+        "actor_id": "3bd595a2-69e1-414d-b6c3-e6c928f5242f",
+        "action": "auth.register",
+        "resource_type": "user",
+        "resource_id": "3bd595a2-69e1-414d-b6c3-e6c928f5242f",
+        "metadata": {},
+        "idempotency_key": null,
+        "created_at": "2026-11-06T19:32:39.227Z"
+      },
+      {
+        "id": "46246960-ce5f-49ee-860c-c81bc82f51c4",
+        "organization_id": "bbf1d74e-6292-4f86-92a7-92be31d0cee2",
+        "actor_id": "3bd595a2-69e1-414d-b6c3-e6c928f5242f",
+        "action": "ai.generated",
+        "resource_type": "ai_completion",
+        "resource_id": null,
+        "metadata": {
+          "model": "gemini-2.5-flash"
+        },
+        "idempotency_key": null,
+        "created_at": "2026-11-06T20:19:27.343Z"
+      }
+    ],
+    "automation_runs": [],
+    "calendar_events": [],
+    "communications": [],
+    "crm_leads": [],
+    "integration_accounts": [],
+    "mcp_servers": [
+      {
+        "id": "5ce6a26b-2c4a-4adb-955b-7cc8c007a88c",
+        "organization_id": "92ba2694-a5c2-4205-a114-b7fc8d607583",
+        "name": "hubspot-crm",
+        "endpoint": "https://mcp.hubspot.internal/v1",
+        "transport": "http",
+        "status": "active",
+        "capabilities": {
+          "tools": [
+            "create_contact",
+            "update_deal_stage",
+            "list_pipelines",
+            "sync_engagement"
+          ]
+        },
+        "headers": {},
+        "created_at": "2026-11-14T05:34:11.909Z",
+        "updated_at": "2026-11-14T05:34:11.909Z"
+      },
+      {
+        "id": "3a49f227-439b-48a5-9157-7f89af873513",
+        "organization_id": "ed72dc0f-30ab-4d52-ae9a-70a76fed7707",
+        "name": "hubspot-crm",
+        "endpoint": "https://mcp.hubspot.internal/v1",
+        "transport": "http",
+        "status": "active",
+        "capabilities": {
+          "tools": [
+            "create_contact",
+            "update_deal_stage",
+            "list_pipelines",
+            "sync_engagement"
+          ]
+        },
+        "headers": {},
+        "created_at": "2026-11-14T05:34:11.909Z",
+        "updated_at": "2026-11-14T05:34:11.909Z"
+      },
+      {
+        "id": "f1a77c69-bc7c-46f1-b1ad-7346555edfad",
+        "organization_id": "bbf1d74e-6292-4f86-92a7-92be31d0cee2",
+        "name": "hubspot-crm",
+        "endpoint": "https://mcp.hubspot.internal/v1",
+        "transport": "http",
+        "status": "active",
+        "capabilities": {
+          "tools": [
+            "create_contact",
+            "update_deal_stage",
+            "list_pipelines",
+            "sync_engagement"
+          ]
+        },
+        "headers": {},
+        "created_at": "2026-11-14T05:34:11.909Z",
+        "updated_at": "2026-11-14T05:34:11.909Z"
+      },
+      {
+        "id": "d43445fc-c739-4a85-8bb3-168db94e29d9",
+        "organization_id": "92ba2694-a5c2-4205-a114-b7fc8d607583",
+        "name": "apollo-enrichment",
+        "endpoint": "https://mcp.apollo.internal/v1",
+        "transport": "http",
+        "status": "active",
+        "capabilities": {
+          "tools": [
+            "enrich_person",
+            "enrich_company",
+            "lookup_work_email"
+          ]
+        },
+        "headers": {},
+        "created_at": "2026-11-14T05:34:11.909Z",
+        "updated_at": "2026-11-14T05:34:11.909Z"
+      },
+      {
+        "id": "6d192ad4-b2ca-4a99-9d16-12767962fbac",
+        "organization_id": "ed72dc0f-30ab-4d52-ae9a-70a76fed7707",
+        "name": "apollo-enrichment",
+        "endpoint": "https://mcp.apollo.internal/v1",
+        "transport": "http",
+        "status": "active",
+        "capabilities": {
+          "tools": [
+            "enrich_person",
+            "enrich_company",
+            "lookup_work_email"
+          ]
+        },
+        "headers": {},
+        "created_at": "2026-11-14T05:34:11.909Z",
+        "updated_at": "2026-11-14T05:34:11.909Z"
+      },
+      {
+        "id": "91d14f40-0e3a-456d-b460-66241a430696",
+        "organization_id": "bbf1d74e-6292-4f86-92a7-92be31d0cee2",
+        "name": "apollo-enrichment",
+        "endpoint": "https://mcp.apollo.internal/v1",
+        "transport": "http",
+        "status": "active",
+        "capabilities": {
+          "tools": [
+            "enrich_person",
+            "enrich_company",
+            "lookup_work_email"
+          ]
+        },
+        "headers": {},
+        "created_at": "2026-11-14T05:34:11.909Z",
+        "updated_at": "2026-11-14T05:34:11.909Z"
+      },
+      {
+        "id": "818faab5-c9bf-483d-87fc-134399b5feef",
+        "organization_id": "92ba2694-a5c2-4205-a114-b7fc8d607583",
+        "name": "salesforce-crm",
+        "endpoint": "https://mcp.salesforce.internal/v1",
+        "transport": "http",
+        "status": "active",
+        "capabilities": {
+          "tools": [
+            "upsert_lead",
+            "query_opportunities",
+            "convert_lead"
+          ]
+        },
+        "headers": {},
+        "created_at": "2026-11-14T05:34:11.909Z",
+        "updated_at": "2026-11-14T05:34:11.909Z"
+      },
+      {
+        "id": "dc6d760f-0462-4c9f-b55f-285aeed03cd7",
+        "organization_id": "ed72dc0f-30ab-4d52-ae9a-70a76fed7707",
+        "name": "salesforce-crm",
+        "endpoint": "https://mcp.salesforce.internal/v1",
+        "transport": "http",
+        "status": "active",
+        "capabilities": {
+          "tools": [
+            "upsert_lead",
+            "query_opportunities",
+            "convert_lead"
+          ]
+        },
+        "headers": {},
+        "created_at": "2026-11-14T05:34:11.909Z",
+        "updated_at": "2026-11-14T05:34:11.909Z"
+      },
+      {
+        "id": "4c000a20-538a-4282-b026-deb05ebfe938",
+        "organization_id": "bbf1d74e-6292-4f86-92a7-92be31d0cee2",
+        "name": "salesforce-crm",
+        "endpoint": "https://mcp.salesforce.internal/v1",
+        "transport": "http",
+        "status": "active",
+        "capabilities": {
+          "tools": [
+            "upsert_lead",
+            "query_opportunities",
+            "convert_lead"
+          ]
+        },
+        "headers": {},
+        "created_at": "2026-11-14T05:34:11.909Z",
+        "updated_at": "2026-11-14T05:34:11.909Z"
+      }
+    ],
+    "memory_entries": [],
+    "memory_rules": [],
+    "organization_configurations": [],
+    "organization_memberships": [
+      {
+        "id": "8404011e-c8b9-43e7-9da6-b8e5d9442064",
+        "organization_id": "ed72dc0f-30ab-4d52-ae9a-70a76fed7707",
+        "user_id": "38610bf7-bac8-4418-ad29-0666e7bdc92e",
+        "role_id": "287d24f2-91ee-4d12-9441-04ba581912fa",
+        "status": "active",
+        "created_at": "2026-11-06T19:09:05.264Z",
+        "updated_at": "2026-11-06T19:09:05.264Z",
+        "deleted_at": null
+      },
+      {
+        "id": "4949c84c-1d42-4947-8a74-1e8145110b36",
+        "organization_id": "bbf1d74e-6292-4f86-92a7-92be31d0cee2",
+        "user_id": "3bd595a2-69e1-414d-b6c3-e6c928f5242f",
+        "role_id": "2088eb6a-9a38-4c10-97cc-9b1eefcf9521",
+        "status": "active",
+        "created_at": "2026-11-06T19:32:38.891Z",
+        "updated_at": "2026-11-06T19:32:38.891Z",
+        "deleted_at": null
+      }
+    ],
+    "organizations": [
+      {
+        "id": "92ba2694-a5c2-4205-a114-b7fc8d607583",
+        "slug": "demo",
+        "name": "AAS Demo Organization",
+        "created_at": "2026-11-06T18:59:43.300Z",
+        "updated_at": "2026-11-06T18:59:43.300Z",
+        "deleted_at": null
+      },
+      {
+        "id": "ed72dc0f-30ab-4d52-ae9a-70a76fed7707",
+        "slug": "fizzah-abdullah2020-ttix2x",
+        "name": "Ned University of Engineering and technology",
+        "created_at": "2026-11-06T19:09:05.264Z",
+        "updated_at": "2026-11-06T19:09:05.264Z",
+        "deleted_at": null
+      },
+      {
+        "id": "bbf1d74e-6292-4f86-92a7-92be31d0cee2",
+        "slug": "fizzahabdullah09-zce0h9",
+        "name": "Ned University of Engineering and technology",
+        "created_at": "2026-11-06T19:32:38.891Z",
+        "updated_at": "2026-11-06T19:32:38.891Z",
+        "deleted_at": null
+      }
+    ],
+    "outbox_jobs": [],
+    "preferences": [],
+    "roles": [
+      {
+        "id": "287d24f2-91ee-4d12-9441-04ba581912fa",
+        "organization_id": "ed72dc0f-30ab-4d52-ae9a-70a76fed7707",
+        "name": "owner",
+        "description": "Organization owner",
+        "permissions": {},
+        "created_at": "2026-11-06T19:09:05.264Z",
+        "updated_at": "2026-11-06T19:09:05.264Z",
+        "deleted_at": null
+      },
+      {
+        "id": "2e3f8c0a-08cb-4413-ad62-5ae195620fd5",
+        "organization_id": "ed72dc0f-30ab-4d52-ae9a-70a76fed7707",
+        "name": "admin",
+        "description": "Organization administrator",
+        "permissions": {},
+        "created_at": "2026-11-06T19:09:05.264Z",
+        "updated_at": "2026-11-06T19:09:05.264Z",
+        "deleted_at": null
+      },
+      {
+        "id": "ffaed539-0613-4b11-8ed8-b1f75b510326",
+        "organization_id": "ed72dc0f-30ab-4d52-ae9a-70a76fed7707",
+        "name": "operator",
+        "description": "Organization operator",
+        "permissions": {},
+        "created_at": "2026-11-06T19:09:05.264Z",
+        "updated_at": "2026-11-06T19:09:05.264Z",
+        "deleted_at": null
+      },
+      {
+        "id": "41d34a38-529a-4afe-a65b-40d6da9043fe",
+        "organization_id": "ed72dc0f-30ab-4d52-ae9a-70a76fed7707",
+        "name": "viewer",
+        "description": "Read-only organization member",
+        "permissions": {},
+        "created_at": "2026-11-06T19:09:05.264Z",
+        "updated_at": "2026-11-06T19:09:05.264Z",
+        "deleted_at": null
+      },
+      {
+        "id": "2088eb6a-9a38-4c10-97cc-9b1eefcf9521",
+        "organization_id": "bbf1d74e-6292-4f86-92a7-92be31d0cee2",
+        "name": "owner",
+        "description": "Organization owner",
+        "permissions": {},
+        "created_at": "2026-11-06T19:32:38.891Z",
+        "updated_at": "2026-11-06T19:32:38.891Z",
+        "deleted_at": null
+      },
+      {
+        "id": "a25dfe87-f5f8-41be-9ea7-8d07c43ce4f7",
+        "organization_id": "bbf1d74e-6292-4f86-92a7-92be31d0cee2",
+        "name": "admin",
+        "description": "Organization administrator",
+        "permissions": {},
+        "created_at": "2026-11-06T19:32:38.891Z",
+        "updated_at": "2026-11-06T19:32:38.891Z",
+        "deleted_at": null
+      },
+      {
+        "id": "9699b8f7-0753-4aad-b317-2a396124d03a",
+        "organization_id": "bbf1d74e-6292-4f86-92a7-92be31d0cee2",
+        "name": "operator",
+        "description": "Organization operator",
+        "permissions": {},
+        "created_at": "2026-11-06T19:32:38.891Z",
+        "updated_at": "2026-11-06T19:32:38.891Z",
+        "deleted_at": null
+      },
+      {
+        "id": "ea9d781f-1c1e-4711-b62f-8fcdf00bd019",
+        "organization_id": "bbf1d74e-6292-4f86-92a7-92be31d0cee2",
+        "name": "viewer",
+        "description": "Read-only organization member",
+        "permissions": {},
+        "created_at": "2026-11-06T19:32:38.891Z",
+        "updated_at": "2026-11-06T19:32:38.891Z",
+        "deleted_at": null
+      }
+    ],
+    "schema_migrations": [
+      {
+        "name": "001_initial.sql",
+        "applied_at": "2026-11-06T18:59:43.300Z"
+      },
+      {
+        "name": "002_authentication.sql",
+        "applied_at": "2026-11-06T18:59:44.298Z"
+      },
+      {
+        "name": "003_phase4_analytics.sql",
+        "applied_at": "2026-11-06T18:59:45.054Z"
+      },
+      {
+        "name": "004_phase5_memory.sql",
+        "applied_at": "2026-11-06T18:59:45.820Z"
+      },
+      {
+        "name": "005_phase6_organization_configuration.sql",
+        "applied_at": "2026-11-06T18:59:46.593Z"
+      },
+      {
+        "name": "006_phase7_outbox.sql",
+        "applied_at": "2026-11-06T18:59:47.357Z"
+      },
+      {
+        "name": "007_analytics_events.sql",
+        "applied_at": "2026-11-06T18:59:48.116Z"
+      },
+      {
+        "name": "008_state_machine.sql",
+        "applied_at": "2026-11-13T10:01:27.698Z"
+      },
+      {
+        "name": "009_lead_management.sql",
+        "applied_at": "2026-11-14T05:34:11.909Z"
+      }
+    ],
+    "sessions": [
+      {
+        "id": "325cf3d0-d4c6-4a18-a75c-567efe634d69",
+        "organization_id": "ed72dc0f-30ab-4d52-ae9a-70a76fed7707",
+        "user_id": "38610bf7-bac8-4418-ad29-0666e7bdc92e",
+        "token_hash": "a65e43c58eb2829a6ae84e72473b89321558331ca4875ae7ab919c8e711f1fed",
+        "expires_at": "2026-12-06T19:09:05.470Z",
+        "last_seen_at": "2026-11-06T19:21:26.594Z",
+        "created_at": "2026-11-06T19:09:05.470Z",
+        "updated_at": "2026-11-06T19:21:26.594Z",
+        "deleted_at": null
+      },
+      {
+        "id": "be7aa6db-6969-4ca2-81d7-4d16fafde0cc",
+        "organization_id": "bbf1d74e-6292-4f86-92a7-92be31d0cee2",
+        "user_id": "3bd595a2-69e1-414d-b6c3-e6c928f5242f",
+        "token_hash": "4b4247fc916bac82a056d76a803892a1846e6600b5dfdaec8c180ea6f6df3206",
+        "expires_at": "2026-12-06T19:32:39.064Z",
+        "last_seen_at": "2026-11-06T20:49:55.932Z",
+        "created_at": "2026-11-06T19:32:39.064Z",
+        "updated_at": "2026-11-06T20:49:55.932Z",
+        "deleted_at": null
+      }
+    ],
+    "social_post_drafts": [],
+    "social_posts": [],
+    "tasks": [],
+    "users": [
+      {
+        "id": "38610bf7-bac8-4418-ad29-0666e7bdc92e",
+        "email": "fizzah.abdullah2020@gmail.com",
+        "display_name": "fizzah abdullahb",
+        "avatar_url": null,
+        "created_at": "2026-11-06T19:09:05.264Z",
+        "updated_at": "2026-11-06T19:09:05.264Z",
+        "deleted_at": null,
+        "password_hash": "scrypt:7fdca75e50f08f1f581406bdb7587516:1e7ce8ba39fad6e2df328885b0fe2ff9b4a08a39e30fb4a6f61da95d168a3666faf4af3ffa9bd797d65df87f0868b165a15bbe0c02745a72386b87d8e2289af1"
+      },
+      {
+        "id": "3bd595a2-69e1-414d-b6c3-e6c928f5242f",
+        "email": "fizzahabdullah09@gmail.com",
+        "display_name": "fizzah abdullah",
+        "avatar_url": null,
+        "created_at": "2026-11-06T19:32:38.891Z",
+        "updated_at": "2026-11-06T19:32:38.891Z",
+        "deleted_at": null,
+        "password_hash": "scrypt:ba7b40b17c3cd3233ac1bc63b55a645f:9b0635c9465f81cda36ccb5c76f500e921735f3f1c4b251ae25ab776bc97f8c0a8d0b5a21d9afb9b47f17dfaede860e304d600e6606847347b84c61f6bcbebf7"
+      }
+    ],
+    "vault_chunks": [],
+    "vault_documents": [],
+    "webhook_deliveries": []
+  }
+}

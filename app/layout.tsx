@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import "./tailwind.generated.css";
+import "./globals.css";
 import ShaderBackground from "@/components/ShaderBackground";
 
 export const metadata: Metadata = {
   title: "AAS - Autonomous AI Suite | Executive Assistant & Analytics",
-  description: "Next.js Executive Assistant & Social Media Platform powered by Jarvis Voice AI.",
+  description: "Autonomous AI Suite for Executive Productivity & Workflow Automation.",
 };
 
 export default function RootLayout({
@@ -13,12 +13,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
         <link
@@ -26,7 +26,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#0A0C14] text-[#E4E1EE] antialiased">
+      <body suppressHydrationWarning className="bg-[#faf9fc] text-[#13092e] font-sans antialiased selection:bg-[#482896] selection:text-white min-h-screen">
         <ShaderBackground />
         {children}
       </body>

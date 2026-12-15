@@ -12,7 +12,9 @@ export async function GET(request: NextRequest) {
 		const data = await listMemory(auth.organizationSlug, request.nextUrl.searchParams.get("q") ?? undefined);
 		return NextResponse.json({ data });
 	} catch (error) {
-		return error instanceof Error && "status" in error ? authErrorResponse(error) : jsonError(error instanceof Error ? error.message : "Database unavailable.", 503);
+		if (error instanceof Error && "status" in error) return authErrorResponse(error);
+		console.error("[memory] list error:", error);
+		return jsonError("Database unavailable.", 503);
 	}
 }
 
@@ -33,6 +35,7 @@ export async function POST(request: NextRequest) {
 		const data = await upsertMemory(organizationSlug, parseMarkdown(vaultPath, `---\ntitle: ${title}\n---\n${content}`));
 		return data ? NextResponse.json({ data }, { status: 201 }) : jsonError("Organization not found.", 404);
 	} catch (error) {
-		return jsonError(error instanceof Error ? error.message : "Database unavailable.", 503);
+		console.error("[memory] upsert error:", error);
+		return jsonError("Failed to save memory item.", 500);
 	}
 }

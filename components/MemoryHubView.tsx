@@ -72,34 +72,135 @@ export default function MemoryHubView() {
 
   return (
     <div className="space-y-6 pb-12">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <h1 className="flex items-center gap-3 text-3xl font-extrabold tracking-tight text-white"><span className="material-symbols-outlined text-[#8781ff] text-[32px]">psychology</span>AAS Memory &amp; Rules Hub</h1>
-          <p className="text-xs text-[#c7c4d8]">Private Markdown memory, indexed per organization in PostgreSQL.</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <input ref={directoryInput} className="hidden" type="file" multiple accept=".md,text/markdown" onChange={(event) => void importFiles(Array.from(event.target.files ?? []))} />
-          <input ref={zipInput} className="hidden" type="file" accept=".zip,application/zip" onChange={(event) => void importZip(event.target.files?.[0])} />
-          <button onClick={() => { directoryInput.current?.setAttribute("webkitdirectory", ""); directoryInput.current?.click(); }} className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-white hover:bg-white/10">Import folder</button>
-          <button onClick={() => zipInput.current?.click()} className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-white hover:bg-white/10">Import ZIP</button>
-          <button onClick={() => void exportNote()} className="rounded-lg bg-[#8781ff] px-4 py-2 text-xs font-bold text-[#100069] hover:bg-[#c4c0ff]">Export vault</button>
+      {/* Top Banner */}
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#22173e] via-[#2c1e4f] to-[#12082d] p-6 text-white shadow-xl">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-purple-200 backdrop-blur-sm">
+              Knowledge & Governance
+            </span>
+            <h1 className="mt-2 text-2xl lg:text-3xl font-display tracking-tight text-white flex items-center gap-2">
+              AAS Memory &amp; Rules Hub
+            </h1>
+            <p className="mt-1 text-xs text-purple-200/80">
+              Private Markdown memory and executive directives, indexed per organization in PostgreSQL.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <input ref={directoryInput} className="hidden" type="file" multiple accept=".md,text/markdown" onChange={(event) => void importFiles(Array.from(event.target.files ?? []))} />
+            <input ref={zipInput} className="hidden" type="file" accept=".zip,application/zip" onChange={(event) => void importZip(event.target.files?.[0])} />
+            <button onClick={() => { directoryInput.current?.setAttribute("webkitdirectory", ""); directoryInput.current?.click(); }} className="rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white hover:bg-white/20 transition-all">Import folder</button>
+            <button onClick={() => zipInput.current?.click()} className="rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white hover:bg-white/20 transition-all">Import ZIP</button>
+            <button onClick={() => void exportNote()} className="rounded-xl bg-[#5b43ae] hover:bg-[#482896] px-4 py-2 text-xs font-bold text-white shadow-md transition-all">Export vault</button>
+          </div>
         </div>
       </div>
 
-      <div className="glass-panel p-5">
+      {/* Search & Vault Notes */}
+      <div className="soft-card rounded-2xl bg-white p-6 shadow-sm border border-purple-100">
         <div className="flex flex-col gap-3 sm:flex-row">
-          <input value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => event.key === "Enter" && void loadMemories()} placeholder="Search notes, headings, tags, or body..." className="flex-1 rounded-xl border border-white/10 bg-[#1b1b24]/80 px-4 py-3 text-sm text-white placeholder-[#c7c4d8]/50 focus:border-[#8781ff] focus:outline-none" />
-          <button onClick={() => void loadMemories()} className="rounded-xl bg-[#00e3fd] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#06141a]">Search memory</button>
+          <input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={(event) => event.key === "Enter" && void loadMemories()}
+            placeholder="Search notes, headings, tags, or body..."
+            className="flex-1 rounded-xl border border-purple-200 bg-purple-50/30 px-4 py-3 text-sm text-[#22173e] placeholder-purple-300 focus:border-[#5b43ae] focus:outline-none focus:ring-2 focus:ring-[#5b43ae]/20 transition-all"
+          />
+          <button
+            onClick={() => void loadMemories()}
+            className="rounded-xl bg-[#5b43ae] hover:bg-[#482896] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-colors"
+          >
+            Search memory
+          </button>
         </div>
-        <p className="mt-3 text-xs text-[#c7c4d8]">{status}</p>
+        <p className="mt-3 text-xs text-[#5b43ae] font-medium">{status}</p>
+
         <div className="mt-4 space-y-3">
-          {memories.map((memory) => <div key={memory.id} className="rounded-xl border border-white/10 bg-[#1b1b24]/40 p-4"><div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between"><div><h2 className="text-sm font-bold text-white">{memory.title}</h2><p className="mt-1 text-xs text-[#bdf4ff]">{memory.vaultPath}{memory.heading ? `  /  ${memory.heading}` : ""}</p></div><button onClick={() => void exportNote(memory.vaultPath)} className="self-start text-xs font-semibold text-[#c4c0ff] hover:text-white">Export note</button></div>{memory.matchedContent && <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-[#c7c4d8]">{memory.matchedContent}</p>}{!!memory.tags?.length && <div className="mt-3 flex flex-wrap gap-2">{memory.tags.map((tag) => <span key={tag} className="rounded bg-[#8781ff]/20 px-2 py-1 text-[10px] font-semibold text-[#c4c0ff]">#{tag}</span>)}</div>}</div>)}
+          {memories.map((memory) => (
+            <div key={memory.id} className="rounded-xl border border-purple-100 bg-[#faf9fc] p-4 hover:border-purple-200 transition-all">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <h2 className="text-sm font-bold text-[#22173e]">{memory.title}</h2>
+                  <p className="mt-1 text-xs text-[#5b43ae] font-medium">
+                    {memory.vaultPath}{memory.heading ? ` / ${memory.heading}` : ""}
+                  </p>
+                </div>
+                <button
+                  onClick={() => void exportNote(memory.vaultPath)}
+                  className="self-start text-xs font-semibold text-[#5b43ae] hover:text-[#482896]"
+                >
+                  Export note
+                </button>
+              </div>
+              {memory.matchedContent && (
+                <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-[#564f68]">
+                  {memory.matchedContent}
+                </p>
+              )}
+              {!!memory.tags?.length && (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {memory.tags.map((tag) => (
+                    <span key={tag} className="rounded-full bg-purple-100 px-2.5 py-0.5 text-[10px] font-semibold text-[#5b43ae]">
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+          {memories.length === 0 && (
+            <p className="text-xs text-muted-foreground py-4 text-center">No notes found matching your criteria.</p>
+          )}
         </div>
       </div>
 
-      <div className="glass-panel p-6"><h2 className="mb-3 flex items-center gap-2 text-sm font-bold text-white"><span className="material-symbols-outlined text-[#00e3fd]">add_circle</span>Add Executive Memory Directive</h2><div className="flex flex-col gap-3 sm:flex-row"><input value={newRule} onChange={(event) => setNewRule(event.target.value)} onKeyDown={(event) => event.key === "Enter" && addRule()} placeholder="e.g., Always summarize board meetings into 3 actionable bullet points..." className="flex-grow rounded-xl border border-white/10 bg-[#1b1b24]/80 px-4 py-2.5 text-xs text-white placeholder-[#c7c4d8]/50 focus:border-[#8781ff] focus:outline-none" /><button onClick={addRule} className="rounded-xl bg-[#8781ff] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#100069]">Save Rule</button></div></div>
+      {/* Add Executive Directive */}
+      <div className="soft-card rounded-2xl bg-white p-6 shadow-sm border border-purple-100">
+        <h2 className="mb-3 text-sm font-bold text-[#22173e] flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-[#5b43ae]" />
+          Add Executive Memory Directive
+        </h2>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <input
+            value={newRule}
+            onChange={(event) => setNewRule(event.target.value)}
+            onKeyDown={(event) => event.key === "Enter" && addRule()}
+            placeholder="e.g., Always summarize board meetings into 3 actionable bullet points with ROI metrics..."
+            className="flex-grow rounded-xl border border-purple-200 bg-purple-50/30 px-4 py-2.5 text-xs text-[#22173e] placeholder-purple-300 focus:border-[#5b43ae] focus:outline-none focus:ring-2 focus:ring-[#5b43ae]/20 transition-all"
+          />
+          <button
+            onClick={addRule}
+            className="rounded-xl bg-[#5b43ae] hover:bg-[#482896] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-colors"
+          >
+            Save Rule
+          </button>
+        </div>
+      </div>
 
-      <div className="glass-panel space-y-4 p-6"><h2 className="flex items-center gap-2 text-base font-bold text-white"><span className="material-symbols-outlined text-[#c4c0ff]">verified</span>Active Memory Rules ({rules.length})</h2>{rules.map((rule) => <div key={rule.id} className="flex flex-col items-start justify-between gap-3 rounded-xl border border-white/10 bg-[#1b1b24]/40 p-4 sm:flex-row sm:items-center"><div><span className="rounded bg-[#8781ff]/20 px-2 py-0.5 text-[10px] font-semibold uppercase text-[#c4c0ff]">{rule.category}</span><p className="mt-1 text-xs leading-relaxed text-white">{rule.rule}</p></div><label className="toggle-switch"><input type="checkbox" checked={rule.active} onChange={() => setRules((previous) => previous.map((item) => item.id === rule.id ? { ...item, active: !item.active } : item))} /><span className="slider"></span></label></div>)}</div>
+      {/* Active Rules */}
+      <div className="soft-card rounded-2xl bg-white p-6 shadow-sm border border-purple-100 space-y-4">
+        <h2 className="text-base font-bold text-[#22173e] flex items-center gap-2">
+          <span>Active Memory Rules ({rules.length})</span>
+        </h2>
+        {rules.map((rule) => (
+          <div key={rule.id} className="flex flex-col items-start justify-between gap-3 rounded-xl border border-purple-100 bg-[#faf9fc] p-4 sm:flex-row sm:items-center">
+            <div>
+              <span className="rounded-full bg-purple-100 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#5b43ae]">
+                {rule.category}
+              </span>
+              <p className="mt-1 text-xs leading-relaxed text-[#22173e] font-medium">{rule.rule}</p>
+            </div>
+            <label className="toggle-switch">
+              <input
+                type="checkbox"
+                checked={rule.active}
+                onChange={() => setRules((previous) => previous.map((item) => item.id === rule.id ? { ...item, active: !item.active } : item))}
+              />
+              <span className="slider"></span>
+            </label>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

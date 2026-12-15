@@ -27,13 +27,17 @@ export async function POST(request: NextRequest) {
   if (text.length > 4000) return jsonError("Text must be 4000 characters or fewer.");
 
   const config = await readUserConfig();
+  // Resolution order: user.config.json → process.env → hard default
   const piperBin = config.voice?.piperBin || process.env.PIPER_BIN;
   const model = config.voice?.piperModel || process.env.PIPER_MODEL;
   if (!piperBin || !model) {
-    return jsonError("Local Piper TTS is not configured. Set PIPER_BIN and PIPER_MODEL.", 503);
+    return jsonError("Local Piper TTS is not configured. Add piperBin and piperModel to user.config.json under \"voice\", or set PIPER_BIN and PIPER_MODEL in .env.local.", 503);
   }
 
-  const outputDirectory = process.env.PIPER_OUTPUT_DIR ?? path.join(process.cwd(), ".tmp", "tts");
+  const outputDirectory =
+    config.voice?.piperOutputDir ||
+    process.env.PIPER_OUTPUT_DIR ||
+    path.join(process.cwd(), ".tmp", "tts");
   const outputFile = path.join(outputDirectory, `${crypto.randomUUID()}.wav`);
   try {
     await mkdir(outputDirectory, { recursive: true });
@@ -41,7 +45,8 @@ export async function POST(request: NextRequest) {
     const audio = await readFile(outputFile);
     return new NextResponse(audio, { status: 200, headers: { "Content-Type": "audio/wav", "Cache-Control": "no-store" } });
   } catch (error) {
-    return jsonError(error instanceof Error ? `Piper TTS failed: ${error.message}` : "Piper TTS failed.", 502);
+    console.error("[voice/tts] error:", error);
+    return jsonError("Text-to-speech synthesis failed.", 502);
   } finally {
     await rm(outputFile, { force: true }).catch(() => undefined);
   }

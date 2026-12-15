@@ -46,7 +46,10 @@ const config: Config = {
         "glass-border": "rgba(255, 255, 255, 0.12)"
       },
       fontFamily: {
-        sans: ["Inter", "sans-serif"]
+        sans: ["'DM Sans'", "'Plus Jakarta Sans'", "Inter", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+        serif: ["'DM Serif Display'", "'Newsreader'", "'Playfair Display'", "Georgia", "serif"],
+        display: ["'DM Serif Display'", "'Newsreader'", "'Playfair Display'", "Georgia", "serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
       }
     },
   },

@@ -135,20 +135,26 @@ export default function TasksView() {
   const completedCount = tasks.filter((t) => t.status === "completed").length;
 
   return (
-    <div className="space-y-6 pb-12">
-      {/* Top Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-3xl font-extrabold text-white tracking-tight flex items-center gap-3">
-            <span className="material-symbols-outlined text-[#8781ff] text-[32px]">task_alt</span>
+    <div className="space-y-7 pb-16">
+      {/* Header Banner */}
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 p-8 rounded-3xl bg-[#22173e] text-white border border-white/10 shadow-lg relative overflow-hidden">
+        <div className="architecture-glow absolute inset-0 pointer-events-none" />
+        <div className="relative z-10">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="eyebrow text-[#c8baf7]">Task Orchestration</span>
+            <span className="text-xs text-white/50 font-medium">• Postgres Synchronized</span>
+          </div>
+          <h1 className="font-display text-3xl md:text-4xl font-normal text-white tracking-tight">
             Executive Task Command
           </h1>
-          <p className="text-xs text-[#c7c4d8]">Organization tasks loaded from PostgreSQL. AI can draft task descriptions, but does not execute work.</p>
+          <p className="text-sm text-white/70 mt-1 max-w-xl font-normal">
+            Autonomous multi-agent task tracking, priorities, and delegation.
+          </p>
         </div>
 
         <button
           onClick={() => setIsAddModalOpen(true)}
-          className="px-4 py-2.5 rounded-xl bg-[#8781ff] text-[#100069] text-xs font-bold uppercase tracking-wider hover:bg-[#c4c0ff] transition-all flex items-center gap-2 shadow-lg"
+          className="relative z-10 flex items-center gap-2 rounded-full bg-[#5b43ae] hover:bg-[#4d379a] px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-purple-950/40 transition-all cursor-pointer"
         >
           <span className="material-symbols-outlined text-[18px]">add</span>
           Create Task
@@ -156,65 +162,73 @@ export default function TasksView() {
       </div>
 
       {/* KPI Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="glass-panel p-5 flex flex-col justify-between">
-          <div className="flex justify-between items-center mb-2">
-            <span className="text-xs font-semibold text-[#c7c4d8]">Active Initiatives</span>
-            <span className="material-symbols-outlined text-[#00e3fd]">pending_actions</span>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="soft-card bg-white border border-purple-100 p-6 rounded-3xl shadow-sm flex flex-col justify-between">
+          <div className="flex justify-between items-center mb-3">
+            <span className="text-xs font-semibold text-[#5f5871]">Active Initiatives</span>
+            <div className="p-2 rounded-2xl bg-[#f1ecff] text-[#5b43ae]">
+              <span className="material-symbols-outlined text-[18px]">pending_actions</span>
+            </div>
           </div>
           <div>
-            <span className="text-3xl font-extrabold text-white block">{totalActive}</span>
-            <span className="text-[11px] text-[#00e3fd] font-semibold mt-1 inline-block">
-              Current organization task count
+            <span className="font-display text-3xl font-medium tracking-tight text-[#21173d] block">{totalActive}</span>
+            <span className="text-[11px] text-[#777083] font-medium mt-1 inline-block">
+              Current organization tasks
             </span>
           </div>
         </div>
 
-        <div className="glass-panel p-5 flex flex-col justify-between">
-          <div className="flex justify-between items-center mb-2">
-            <span className="text-xs font-semibold text-[#c7c4d8]">AI-Assisted Tasks</span>
-            <span className="material-symbols-outlined text-[#c4c0ff]">smart_toy</span>
+        <div className="soft-card bg-white border border-purple-100 p-6 rounded-3xl shadow-sm flex flex-col justify-between">
+          <div className="flex justify-between items-center mb-3">
+            <span className="text-xs font-semibold text-[#5f5871]">AI-Assisted Tasks</span>
+            <div className="p-2 rounded-2xl bg-[#f1ecff] text-[#5b43ae]">
+              <span className="material-symbols-outlined text-[18px]">smart_toy</span>
+            </div>
           </div>
           <div>
-            <span className="text-3xl font-extrabold text-white block">{automatedCount}</span>
-            <span className="text-[11px] text-[#c4c0ff] font-semibold mt-1 inline-block">
-              Tagged for AI assistance; no tasks execute automatically
+            <span className="font-display text-3xl font-medium tracking-tight text-[#21173d] block">{automatedCount}</span>
+            <span className="text-[11px] text-[#777083] font-medium mt-1 inline-block">
+              Tagged for autonomous tracking
             </span>
           </div>
         </div>
 
-        <div className="glass-panel p-5 flex flex-col justify-between">
-          <div className="flex justify-between items-center mb-2">
-            <span className="text-xs font-semibold text-[#c7c4d8]">Urgent Action Required</span>
-            <span className="material-symbols-outlined text-[#ffb4ab]">warning</span>
+        <div className="soft-card bg-white border border-purple-100 p-6 rounded-3xl shadow-sm flex flex-col justify-between">
+          <div className="flex justify-between items-center mb-3">
+            <span className="text-xs font-semibold text-[#5f5871]">Urgent Action</span>
+            <div className="p-2 rounded-2xl bg-rose-50 text-rose-600">
+              <span className="material-symbols-outlined text-[18px]">warning</span>
+            </div>
           </div>
           <div>
-            <span className="text-3xl font-extrabold text-[#ffb4ab] block">{urgentCount}</span>
-            <span className="text-[11px] text-[#ffb4ab]/80 font-semibold mt-1 inline-block">
-              Immediate Executive Attention
+            <span className="font-display text-3xl font-medium tracking-tight text-rose-700 block">{urgentCount}</span>
+            <span className="text-[11px] text-rose-600/80 font-medium mt-1 inline-block">
+              Executive attention required
             </span>
           </div>
         </div>
 
-        <div className="glass-panel p-5 flex flex-col justify-between">
-          <div className="flex justify-between items-center mb-2">
-            <span className="text-xs font-semibold text-[#c7c4d8]">Completed This Cycle</span>
-            <span className="material-symbols-outlined text-[#ffb785]">check_circle</span>
+        <div className="soft-card bg-white border border-purple-100 p-6 rounded-3xl shadow-sm flex flex-col justify-between">
+          <div className="flex justify-between items-center mb-3">
+            <span className="text-xs font-semibold text-[#5f5871]">Completed</span>
+            <div className="p-2 rounded-2xl bg-emerald-50 text-emerald-600">
+              <span className="material-symbols-outlined text-[18px]">check_circle</span>
+            </div>
           </div>
           <div>
-            <span className="text-3xl font-extrabold text-white block">{completedCount}</span>
-            <span className="text-[11px] text-[#ffb785] font-semibold mt-1 inline-block">
-              Tasks marked complete
+            <span className="font-display text-3xl font-medium tracking-tight text-emerald-700 block">{completedCount}</span>
+            <span className="text-[11px] text-emerald-600/80 font-medium mt-1 inline-block">
+              Successfully finished
             </span>
           </div>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="glass-panel p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      <div className="soft-card bg-white border border-purple-100 p-4 rounded-2xl shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         {/* Search */}
         <div className="relative flex-1">
-          <span className="material-symbols-outlined absolute left-3 top-2.5 text-[#c7c4d8] text-[18px]">
+          <span className="material-symbols-outlined absolute left-3 top-2.5 text-[#777083] text-[18px]">
             search
           </span>
           <input
@@ -222,7 +236,7 @@ export default function TasksView() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search tasks, categories, or keywords..."
-            className="w-full bg-[#1b1b24]/60 border border-white/10 rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder-[#c7c4d8]/50 focus:outline-none focus:border-[#8781ff]"
+            className="w-full bg-[#faf9fc] border border-purple-100 rounded-xl pl-10 pr-4 py-2 text-xs text-[#21173d] placeholder-[#777083]/60 focus:outline-none focus:border-[#5b43ae]"
           />
         </div>
 
@@ -232,10 +246,10 @@ export default function TasksView() {
             <button
               key={st}
               onClick={() => setStatusFilter(st)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize transition-all ${
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold capitalize transition-all ${
                 statusFilter === st
-                  ? "bg-[#8781ff] text-[#100069]"
-                  : "bg-[#1b1b24]/60 text-[#c7c4d8] hover:text-white hover:bg-white/5"
+                  ? "bg-[#5b43ae] text-white shadow-sm"
+                  : "text-[#5f5871] hover:bg-purple-50"
               }`}
             >
               {st === "all" ? "All Status" : st.replace("_", " ")}
@@ -245,11 +259,11 @@ export default function TasksView() {
 
         {/* Priority Filter */}
         <div className="flex items-center gap-2">
-          <span className="text-xs text-[#c7c4d8] hidden lg:inline">Priority:</span>
+          <span className="text-xs text-[#5f5871] hidden lg:inline font-medium">Priority:</span>
           <select
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value)}
-            className="bg-[#1b1b24] border border-white/10 text-xs text-white rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#8781ff]"
+            className="bg-[#faf9fc] border border-purple-100 text-xs text-[#21173d] rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#5b43ae]"
           >
             <option value="all">All Priorities</option>
             <option value="urgent">Urgent</option>
@@ -263,16 +277,16 @@ export default function TasksView() {
       {/* Task List */}
       <div className="space-y-3">
         {loading ? (
-          <div className="glass-panel p-8 text-center text-sm text-[#c7c4d8]">Loading tasks...</div>
+          <div className="soft-card bg-white border border-purple-100 p-10 text-center text-sm text-[#777083] rounded-3xl shadow-sm">Loading tasks...</div>
         ) : message ? (
-          <div className="glass-panel p-8 text-center text-sm text-[#ffb4ab]" role="alert">{message}<button onClick={() => void loadTasks()} className="ml-3 underline">Retry</button></div>
+          <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-center text-xs font-semibold text-rose-700" role="alert">{message}<button onClick={() => void loadTasks()} className="ml-3 underline font-bold">Retry</button></div>
         ) : filteredTasks.length === 0 ? (
-          <div className="glass-panel p-12 text-center">
-            <span className="material-symbols-outlined text-[48px] text-[#c7c4d8]/40 mb-3 block">
+          <div className="soft-card bg-white border border-purple-100 p-12 text-center rounded-3xl shadow-sm">
+            <span className="material-symbols-outlined text-[48px] text-[#aa96ef] mb-3 block">
               task_alt
             </span>
-            <p className="text-sm font-semibold text-white">No tasks match your filter criteria.</p>
-            <p className="text-xs text-[#c7c4d8] mt-1">Try resetting filters or create a new initiative.</p>
+            <p className="font-display text-lg font-medium text-[#21173d]">No tasks match your filter criteria.</p>
+            <p className="text-xs text-[#5f5871] mt-1">Try resetting filters or create a new task initiative.</p>
           </div>
         ) : (
           filteredTasks.map((task) => {
@@ -280,8 +294,8 @@ export default function TasksView() {
             return (
               <div
                 key={task.id}
-                className={`glass-panel p-5 transition-all hover:border-white/20 flex flex-col md:flex-row md:items-center justify-between gap-4 ${
-                  isCompleted ? "opacity-60 bg-[#13121b]/40" : ""
+                className={`soft-card bg-white border border-purple-100 p-5 rounded-2xl shadow-sm transition-all hover:border-purple-200 flex flex-col md:flex-row md:items-center justify-between gap-4 ${
+                  isCompleted ? "opacity-60 bg-[#faf9fc]" : ""
                 }`}
               >
                 {/* Left check & details */}
@@ -290,8 +304,8 @@ export default function TasksView() {
                     onClick={() => toggleTaskStatus(task)}
                     className={`w-6 h-6 rounded-lg mt-0.5 flex items-center justify-center border transition-all ${
                       isCompleted
-                        ? "bg-[#00e3fd] border-[#00e3fd] text-[#06141a]"
-                        : "border-white/30 hover:border-[#8781ff] text-transparent"
+                        ? "bg-[#5b43ae] border-[#5b43ae] text-white"
+                        : "border-purple-200 hover:border-[#5b43ae] text-transparent"
                     }`}
                   >
                     <span className="material-symbols-outlined text-[16px] font-bold">check</span>
@@ -300,21 +314,23 @@ export default function TasksView() {
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
-                        className={`text-sm font-bold ${
-                          isCompleted ? "line-through text-[#c7c4d8]" : "text-white"
+                        className={`text-sm font-semibold tracking-tight transition-colors ${
+                          isCompleted ? "line-through text-[#777083]" : "text-[#21173d]"
                         }`}
                       >
                         {task.title}
                       </span>
 
-                      {/* Priority Tag */}
+                      {/* Priority Badge */}
                       <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
+                        className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
                           task.priority === "urgent"
-                            ? "bg-[#ffb4ab]/20 text-[#ffb4ab] border border-[#ffb4ab]/30"
+                            ? "bg-rose-100 text-rose-800"
                             : task.priority === "high"
-                            ? "bg-[#ffb785]/20 text-[#ffb785] border border-[#ffb785]/30"
-                            : "bg-white/10 text-[#c7c4d8]"
+                            ? "bg-amber-100 text-amber-800"
+                            : task.priority === "normal"
+                            ? "bg-purple-100 text-purple-800"
+                            : "bg-slate-100 text-slate-700"
                         }`}
                       >
                         {task.priority}
@@ -322,31 +338,37 @@ export default function TasksView() {
 
                       {/* Automated Badge */}
                       {task.isAutomated && (
-                        <span className="px-2 py-0.5 rounded bg-[#8781ff]/20 text-[#c4c0ff] border border-[#8781ff]/30 text-[10px] font-semibold flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-full bg-[#f1ecff] text-[#5b43ae] border border-purple-200 text-[10px] font-semibold flex items-center gap-1">
                           <span className="material-symbols-outlined text-[12px]">smart_toy</span>
-                          Jarvis Autonomous
+                          AI Tagged
                         </span>
                       )}
 
-                      {/* Category Tag */}
-                      <span className="text-[11px] text-[#c7c4d8]/70 bg-white/5 px-2 py-0.5 rounded">
-                        {task.category}
-                      </span>
+                      {/* Category Badge */}
+                      {task.category && (
+                        <span className="text-[11px] text-[#5f5871] bg-purple-50 px-2 py-0.5 rounded-full font-medium">
+                          {task.category}
+                        </span>
+                      )}
                     </div>
 
-                    <p className="text-xs text-[#c7c4d8] leading-relaxed max-w-3xl">
-                      {task.description}
-                    </p>
+                    {task.description && (
+                      <p className="text-xs text-[#5f5871] leading-relaxed max-w-3xl">
+                        {task.description}
+                      </p>
+                    )}
 
-                    <div className="flex items-center gap-4 text-[11px] text-[#c7c4d8]/70 pt-1">
+                    <div className="flex items-center gap-4 text-[11px] text-[#777083] pt-1 font-medium">
                       <span className="flex items-center gap-1">
-                        <span className="material-symbols-outlined text-[14px]">schedule</span>
-                        {task.dueAt ? new Date(task.dueAt).toLocaleString() : "No due date"}
+                        <span className="material-symbols-outlined text-[14px] text-[#5b43ae]">schedule</span>
+                        {task.dueAt ? new Date(task.dueAt).toLocaleDateString() : "No due date"}
                       </span>
-                      <span className="flex items-center gap-1">
-                        <span className="material-symbols-outlined text-[14px]">person</span>
-                        {task.assignee}
-                      </span>
+                      {task.assignee && (
+                        <span className="flex items-center gap-1">
+                          <span className="material-symbols-outlined text-[14px]">person</span>
+                          {task.assignee}
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -355,14 +377,14 @@ export default function TasksView() {
                 <div className="flex items-center gap-2 self-end md:self-center">
                   <button
                     onClick={() => toggleTaskStatus(task)}
-                    className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-white transition-colors"
+                    className="px-3 py-1.5 rounded-full border border-purple-200 hover:bg-purple-50 text-xs font-semibold text-[#5b43ae] transition-colors"
                   >
                     {isCompleted ? "Reopen" : "Complete"}
                   </button>
                   <button
                     onClick={() => deleteTask(task.id)}
                     disabled={busy}
-                    className="p-1.5 rounded-lg text-[#c7c4d8] hover:text-[#ffb4ab] hover:bg-[#ffb4ab]/10 transition-colors"
+                    className="p-1.5 rounded-full text-[#777083] hover:text-rose-600 hover:bg-rose-50 transition-colors"
                     title="Delete Task"
                   >
                     <span className="material-symbols-outlined text-[18px]">delete</span>
@@ -376,16 +398,16 @@ export default function TasksView() {
 
       {/* Create Task Modal */}
       {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="glass-panel w-full max-w-lg p-6 rounded-2xl border border-white/20 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex justify-between items-center border-b border-white/10 pb-3">
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <span className="material-symbols-outlined text-[#8781ff]">add_task</span>
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-lg p-7 rounded-3xl bg-white border border-purple-100 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-200">
+            <div className="flex justify-between items-center border-b border-purple-50 pb-3">
+              <h2 className="font-display text-xl font-medium text-[#21173d] flex items-center gap-2">
+                <span className="material-symbols-outlined text-[#5b43ae]">add_task</span>
                 New Executive Task
               </h2>
               <button
                 onClick={() => setIsAddModalOpen(false)}
-                className="text-[#c7c4d8] hover:text-white p-1 rounded-lg"
+                className="text-[#777083] hover:text-[#21173d] p-1 rounded-full hover:bg-purple-50"
               >
                 <span className="material-symbols-outlined">close</span>
               </button>
@@ -393,37 +415,37 @@ export default function TasksView() {
 
             <form onSubmit={handleCreateTask} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-white mb-1">Task Title *</label>
+                <label className="block text-xs font-semibold text-[#5f5871] mb-1">Task Title *</label>
                 <input
-                  type="date"
+                  type="text"
                   required
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="e.g. Audit Q4 Cloud Spend & Reserved Instances"
-                  className="w-full bg-[#1b1b24] border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-[#c7c4d8]/50 focus:outline-none focus:border-[#8781ff]"
+                  className="w-full bg-[#faf9fc] border border-purple-100 rounded-xl px-3.5 py-2.5 text-xs text-[#21173d] placeholder-[#777083]/60 focus:outline-none focus:border-[#5b43ae]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-white mb-1">Description</label>
+                <label className="block text-xs font-semibold text-[#5f5871] mb-1">Description</label>
                 <textarea
                   rows={3}
                   value={newDescription}
                   onChange={(e) => setNewDescription(e.target.value)}
                   placeholder="Specific executive criteria, background context, or deliverables..."
-                  className="w-full bg-[#1b1b24] border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-[#c7c4d8]/50 focus:outline-none focus:border-[#8781ff]"
+                  className="w-full bg-[#faf9fc] border border-purple-100 rounded-xl px-3.5 py-2.5 text-xs text-[#21173d] placeholder-[#777083]/60 focus:outline-none focus:border-[#5b43ae]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-white mb-1">Priority</label>
+                  <label className="block text-xs font-semibold text-[#5f5871] mb-1">Priority</label>
                   <select
                     value={newPriority}
                     onChange={(e) =>
                       setNewPriority(e.target.value as "urgent" | "high" | "normal" | "low")
                     }
-                    className="w-full bg-[#1b1b24] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#8781ff]"
+                    className="w-full bg-[#faf9fc] border border-purple-100 rounded-xl px-3.5 py-2.5 text-xs text-[#21173d] focus:outline-none focus:border-[#5b43ae]"
                   >
                     <option value="urgent">Urgent</option>
                     <option value="high">High</option>
@@ -433,62 +455,24 @@ export default function TasksView() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-white mb-1">Category</label>
+                  <label className="block text-xs font-semibold text-[#5f5871] mb-1">Category</label>
                   <input
                     type="text"
                     value={newCategory}
                     onChange={(e) => setNewCategory(e.target.value)}
                     placeholder="e.g. Governance, Finance, AI"
-                    className="w-full bg-[#1b1b24] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#8781ff]"
+                    className="w-full bg-[#faf9fc] border border-purple-100 rounded-xl px-3.5 py-2.5 text-xs text-[#21173d] focus:outline-none focus:border-[#5b43ae]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-white mb-1">Due Date</label>
+                <label className="block text-xs font-semibold text-[#5f5871] mb-1">Due Date</label>
                 <input
                   type="date"
                   value={newDueAt}
                   onChange={(e) => setNewDueAt(e.target.value)}
-                  className="w-full bg-[#1b1b24] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#8781ff]"
-                />
-              </div>
-
-              <button
-                type="button"
-                disabled={busy || !newTitle.trim()}
-                onClick={async () => {
-                  setBusy(true);
-                  try {
-                    setNewDescription(await generateAIText(`Write a concise, actionable task description for this task. Do not claim the task is already completed. Task: ${newTitle}`));
-                    setMessage("");
-                  } catch (error) {
-                    setMessage(error instanceof Error ? error.message : "Could not generate task description.");
-                  } finally {
-                    setBusy(false);
-                  }
-                }}
-                className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-[#c4c0ff] disabled:opacity-50"
-              >
-                Draft description with AI
-              </button>
-
-              {/* Delegate to Jarvis Toggle */}
-              <div className="p-3 rounded-xl bg-[#8781ff]/10 border border-[#8781ff]/30 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[#c4c0ff]">smart_toy</span>
-                  <div>
-                    <p className="text-xs font-bold text-white">Delegate to Jarvis Autonomous AI</p>
-                    <p className="text-[11px] text-[#c7c4d8]">
-                      Mark this task for AI-assisted tracking. No background execution is enabled.
-                    </p>
-                  </div>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={newIsAutomated}
-                  onChange={(e) => setNewIsAutomated(e.target.checked)}
-                  className="w-4 h-4 accent-[#8781ff] cursor-pointer"
+                  className="w-full bg-[#faf9fc] border border-purple-100 rounded-xl px-3.5 py-2.5 text-xs text-[#21173d] focus:outline-none focus:border-[#5b43ae]"
                 />
               </div>
 
@@ -496,14 +480,14 @@ export default function TasksView() {
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-[#c7c4d8] transition-colors"
+                  className="px-5 py-2 rounded-full border border-purple-200 text-xs font-semibold text-[#5f5871] hover:bg-purple-50 transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={busy}
-                  className="px-5 py-2 rounded-xl bg-[#8781ff] hover:bg-[#c4c0ff] text-[#100069] text-xs font-bold uppercase tracking-wider transition-colors shadow-lg"
+                  className="px-6 py-2 rounded-full bg-[#5b43ae] hover:bg-[#4d379a] text-white text-xs font-bold transition-all shadow-md shadow-purple-950/20"
                 >
                   {busy ? "Saving..." : "Add Task"}
                 </button>
