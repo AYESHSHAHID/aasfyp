@@ -1,5 +1,10 @@
 "use client";
 
+// shortcut: browser speech types not in all TS lib versions, upgrade with @types/dom-speech-recognition if needed
+declare var SpeechRecognition: any; // eslint-disable-line no-var
+type SpeechRecognitionErrorEvent = any;
+type SpeechRecognitionEvent = any;
+
 import { useState, useEffect, useRef, useCallback } from "react";
 import { generateAIText } from "@/lib/ai-client";
 import { executeAgentIntent } from "@/lib/orchestrator-client";
