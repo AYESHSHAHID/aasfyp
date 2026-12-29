@@ -1,12 +1,5 @@
 "use client";
 
-// shortcut: browser speech types not available in all TS/Turbopack envs; upgrade with @types/dom-speech-recognition
-// eslint-disable-next-line no-var
-declare var SpeechRecognition: any;
-type SpeechRecognition = any;
-type SpeechRecognitionErrorEvent = any;
-type SpeechRecognitionEvent = any;
-
 import { useState, useEffect, useRef, useCallback } from "react";
 import { generateAIText } from "@/lib/ai-client";
 import { executeAgentIntent } from "@/lib/orchestrator-client";
@@ -74,7 +67,7 @@ export default function VoiceStudio() {
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef   = useRef<Blob[]>([]);
   const synthRef         = useRef<SpeechSynthesis | null>(null);
-  const recognitionRef   = useRef<SpeechRecognition | null>(null);
+  const recognitionRef   = useRef<any>(null);
 
   const loadIntegrations = useCallback(async () => {
     try {
@@ -140,9 +133,8 @@ export default function VoiceStudio() {
 
   // ── Web Speech API fallback (when getUserMedia is blocked) ──────
   const startWithSpeechAPI = () => {
-    const SR =
-      (window as unknown as { webkitSpeechRecognition?: typeof SpeechRecognition }).webkitSpeechRecognition
-      ?? (typeof SpeechRecognition !== "undefined" ? SpeechRecognition : null);
+    const w = window as any;
+    const SR = w.webkitSpeechRecognition ?? w.SpeechRecognition ?? null;
     if (!SR) {
       setMicError("Voice input not supported in this browser. Please use Chrome.");
       return;
@@ -155,7 +147,7 @@ export default function VoiceStudio() {
 
     recognition.onstart = () => setIsListening(true);
     recognition.onend   = () => setIsListening(false);
-    recognition.onerror = (e: SpeechRecognitionErrorEvent) => {
+    recognition.onerror = (e: { error: string }) => {
       setIsListening(false);
       if (e.error === "not-allowed" || e.error === "service-not-allowed") {
         setMicError(
@@ -167,7 +159,7 @@ export default function VoiceStudio() {
         setMicError(`Mic error: ${e.error}. Try reloading and allowing mic access.`);
       }
     };
-    recognition.onresult = (e: SpeechRecognitionEvent) => {
+    recognition.onresult = (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => {
       const text = e.results[0]?.[0]?.transcript?.trim() ?? "";
       if (text) {
         setTranscript(text);
