@@ -1,7 +1,9 @@
 "use client";
 
-// shortcut: browser speech types not in all TS lib versions, upgrade with @types/dom-speech-recognition if needed
-declare var SpeechRecognition: any; // eslint-disable-line no-var
+// shortcut: browser speech types not available in all TS/Turbopack envs; upgrade with @types/dom-speech-recognition
+// eslint-disable-next-line no-var
+declare var SpeechRecognition: any;
+type SpeechRecognition = any;
 type SpeechRecognitionErrorEvent = any;
 type SpeechRecognitionEvent = any;
 
