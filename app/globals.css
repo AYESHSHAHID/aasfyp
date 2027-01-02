@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --bg-main: #f9f7ff;
-  --bg-card: #ffffff;
-  --bg-card-hover: #fbf9fd;
-  --border-subtle: rgba(73, 52, 118, 0.10);
-  --border-highlight: rgba(73, 52, 118, 0.18);
-  --primary-accent: #5b43ae;
-  --primary-glow: rgba(91, 67, 174, 0.2);
-  --cyan-accent: #684dbd;
-  --text-main: #21173d;
-  --text-muted: #5f5871;
+  --bg-main: #07040f;
+  --bg-card: rgba(255, 255, 255, 0.04);
+  --bg-card-hover: rgba(255, 255, 255, 0.07);
+  --border-subtle: rgba(139, 92, 246, 0.10);
+  --border-highlight: rgba(139, 92, 246, 0.18);
+  --primary-accent: #8b5cf6;
+  --primary-glow: rgba(139, 92, 246, 0.25);
+  --cyan-accent: #a78bfa;
+  --text-main: #ede9fe;
+  --text-muted: #7c6fa8;
 }
 
 body {
@@ -21,8 +21,8 @@ body {
   font-family: 'DM Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   min-height: 100vh;
   overflow-x: hidden;
-  selection-background-color: #d8ccff;
-  selection-color: #241840;
+  selection-background-color: #6d28d9;
+  selection-color: #fff;
 }
 
 /* Custom Scrollbar */
@@ -43,55 +43,56 @@ body {
 
 /* Glassmorphism & Card Classes */
 .glass-panel {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-top: 1px solid var(--border-highlight);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(139, 92, 246, 0.12);
+  border-top: 1px solid rgba(139, 92, 246, 0.2);
   border-radius: 1.5rem;
-  box-shadow: 0 10px 30px -10px rgba(72, 40, 150, 0.06);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-top: 1px solid var(--border-highlight);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(139, 92, 246, 0.10);
+  border-top: 1px solid rgba(139, 92, 246, 0.16);
   border-radius: 1.25rem;
   padding: 1.25rem;
-  box-shadow: 0 4px 20px -2px rgba(72, 40, 150, 0.04);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card:hover {
-  background: var(--bg-card-hover);
-  border-color: rgba(72, 40, 150, 0.25);
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(139, 92, 246, 0.28);
   transform: translateY(-2px);
-  box-shadow: 0 12px 35px -5px rgba(72, 40, 150, 0.10);
+  box-shadow: 0 12px 35px -5px rgba(0, 0, 0, 0.5), 0 0 20px -5px rgba(139, 92, 246, 0.15);
 }
 
 .glass-pill {
-  background: rgba(72, 40, 150, 0.05);
-  border: 1px solid rgba(72, 40, 150, 0.12);
+  background: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.15);
 }
 
 .glass-panel-dark {
-  background: #12082d;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(139, 92, 246, 0.12);
   border-radius: 1.5rem;
-  box-shadow: 0 20px 40px -15px rgba(18, 8, 45, 0.3);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
 }
 
 .glass-card-dark {
-  background: #12082d;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(139, 92, 246, 0.10);
   border-radius: 1.25rem;
   padding: 1.25rem;
-  box-shadow: 0 10px 25px -5px rgba(18, 8, 45, 0.25);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card-dark:hover {
   border-color: rgba(139, 92, 246, 0.35);
   transform: translateY(-2px);
+  box-shadow: 0 16px 40px -8px rgba(0,0,0,0.6), 0 0 24px -6px rgba(139, 92, 246, 0.2);
 }
 
 /* Gradient text utility */

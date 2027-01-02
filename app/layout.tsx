@@ -26,7 +26,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body suppressHydrationWarning className="bg-[#faf9fc] text-[#13092e] font-sans antialiased selection:bg-[#482896] selection:text-white min-h-screen">
+      <body suppressHydrationWarning className="bg-[#07040f] text-[#ede9fe] font-sans antialiased selection:bg-[#6d28d9] selection:text-white min-h-screen">
         <ShaderBackground />
         {children}
       </body>

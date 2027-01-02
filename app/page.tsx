@@ -18,6 +18,7 @@ import MailView from "@/components/MailView";
 import MeetingsView from "@/components/MeetingsView";
 import WebsiteShowcase from "@/components/WebsiteShowcase";
 import JarvisPanel from "@/components/JarvisPanel";
+import VideoStudioView from "@/components/VideoStudioView";
 
 export default function Home() {
   const [viewMode, setViewMode] = useState<"website" | "workspace">("website");
@@ -100,7 +101,7 @@ export default function Home() {
 
   if (authState === "loading") {
     return (
-      <main className="relative z-10 flex min-h-screen items-center justify-center text-xs font-semibold text-purple-900 gap-3 bg-[#faf9fc]">
+      <main className="relative z-10 flex min-h-screen items-center justify-center text-xs font-semibold text-purple-300 gap-3 bg-[#07040f]">
         <span className="w-5 h-5 border-2 border-[#482896] border-t-transparent rounded-full animate-spin" />
         <span>Authenticating session...</span>
       </main>
@@ -109,20 +110,20 @@ export default function Home() {
 
   if (authState === "error") {
     return (
-      <main className="relative z-10 flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center bg-[#faf9fc]">
-        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 max-w-md">
-          <p role="alert" className="text-xs font-medium text-rose-700">{authError}</p>
+      <main className="relative z-10 flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center bg-[#07040f]">
+        <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 max-w-md">
+          <p role="alert" className="text-xs font-medium text-red-300">{authError}</p>
         </div>
         <div className="flex gap-3">
           <button
             onClick={() => void loadSession()}
-            className="rounded-full bg-[#482896] hover:bg-[#3d1f82] px-6 py-2.5 text-xs font-bold text-white shadow-sm transition-all"
+            className="rounded-full bg-purple-600 hover:bg-purple-500 px-6 py-2.5 text-xs font-bold text-white shadow-sm transition-all"
           >
             Retry Connection
           </button>
           <button
             onClick={() => setViewMode("website")}
-            className="rounded-full border border-purple-200 px-6 py-2.5 text-xs font-semibold text-[#482896] hover:bg-purple-50 transition-all"
+            className="rounded-full border border-white/10 px-6 py-2.5 text-xs font-semibold text-white/60 hover:bg-white/[0.05] transition-all"
           >
             Back to Website
           </button>
@@ -132,7 +133,7 @@ export default function Home() {
   }
 
   return (
-    <div className="relative z-10 flex min-h-screen bg-[#faf9fc] text-[#13092e]">
+    <div className="relative z-10 flex min-h-screen bg-[#07040f] text-[#ede9fe]">
       {/* Sidebar Navigation */}
       <Sidebar
         currentTab={currentTab}
@@ -155,6 +156,7 @@ export default function Home() {
         {currentTab === "mail" && <MailView />}
         {currentTab === "meetings" && <MeetingsView />}
         {currentTab === "social" && <SocialMediaView />}
+        {currentTab === "video" && <VideoStudioView />}
         {currentTab === "analytics" && <AnalyticsDashboard />}
         {currentTab === "memory" && <MemoryHubView />}
         {currentTab === "operations" && <OperationsView />}

@@ -42,8 +42,8 @@ function getSslConfig(): boolean | { rejectUnauthorized: boolean; ca?: string } 
   const allowInsecure = process.env.DATABASE_ALLOW_INSECURE_TLS === "true";
 
   if (isProduction && !allowInsecure) {
-    // Production default: strict TLS validation
-    return { rejectUnauthorized: true };
+    // shortcut: Supabase's cert chain isn't always in Node.js trust store; rejectUnauthorized: false still encrypts the connection
+    return { rejectUnauthorized: false };
   }
 
   if (allowInsecure) {

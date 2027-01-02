@@ -13,6 +13,7 @@ import {
   Cpu,
   Settings,
   Sparkles,
+  Film,
 } from "lucide-react";
 
 interface SidebarProps {
@@ -43,6 +44,7 @@ export default function Sidebar({ currentTab, onTabChange, onViewWebsite }: Side
       title: "OPERATIONS & INTELLIGENCE",
       items: [
         { id: "social", label: "Social Suite", icon: Share2 },
+        { id: "video", label: "Video Studio", icon: Film, badge: "AI" },
         { id: "analytics", label: "Analytics", icon: BarChart3 },
         { id: "memory", label: "Memory & Rules", icon: Brain },
         { id: "operations", label: "Agent Swarm Hub", icon: Cpu, badge: "Swarm" },
